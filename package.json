@@ -1,0 +1,10 @@
+{
+  "name": "gmim-martin-luther-warembungan",
+  "version": "1.0.0",
+  "description": "Website GMIM Martin Luther Warembungan",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

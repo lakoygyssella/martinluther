@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - GMIM Martin Luther Warembungan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar-inner">
+        <span>Gereja Masehi Injili di Minahasa &bull; Wilayah Warembungan</span>
+        <div class="topbar-links">
+          <a href="worship.html">Jadwal Ibadah</a>
+          <a href="contact.html">Lokasi Gereja</a>
+        </div>
+      </div>
+    </div>
+    <div class="container header-main">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><img src="https://www.bing.com/th/id/OIP.P4fDxRG4y6IFktzvdencxQHaHa?w=193&amp;h=193&amp;c=8&amp;rs=1&amp;qlt=90&amp;o=6&amp;dpr=1.4&amp;pid=ImgAns&amp;rm=2" alt="Logo GMIM" class="brand-logo-img" data-logo="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">GMIM MARTIN LUTHER WAREMBUNGAN</span>
+          <span class="brand-subtitle">Persekutuan &bull; Kesaksian &bull; Pelayanan</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="contact.html" class="header-cta">Kunjungi Kami</a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu &#9776;</button>
+      </div>
+    </div>
+    <nav id="main-nav" class="site-nav" aria-label="Navigasi Utama">
+      <div class="container">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="worship.html">Worship &amp; Services</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+          <li><a href="events.html">Events &amp; Activities</a></li>
+          <li><a href="news.html">News &amp; Announcements</a></li>
+          <li><a href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a href="bible.html">Bible &amp; Spiritual Content</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Gallery</span></div>
+        <span class="eyebrow">Dokumentasi Visual</span>
+        <h2>Gallery / Dokumentasi Gereja</h2>
+        <p>Galeri foto gereja, galeri video, album kegiatan, serta dokumentasi ibadah, perayaan, dan pelayanan jemaat. Klik tombol &ldquo;Tampilkan Fullscreen&rdquo; untuk memperbesar foto.</p>
+      </div>
+    </section>
+
+    <section class="section bg-soft">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="filter-controls">
+            <div class="filter-field">
+              <label for="filter-gallery-type">Jenis Media</label>
+              <select id="filter-gallery-type">
+                <option value="all">Foto &amp; Video</option>
+                <option value="photo">Foto Saja</option>
+                <option value="video">Video Saja</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-gallery-category">Kategori</label>
+              <select id="filter-gallery-category">
+                <option value="all">Semua Kategori</option>
+                <option value="Gereja">Gedung Gereja</option>
+                <option value="Ibadah">Dokumentasi Ibadah</option>
+                <option value="Perayaan">Dokumentasi Perayaan</option>
+                <option value="Pelayanan">Dokumentasi Pelayanan</option>
+                <option value="Kegiatan">Kegiatan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <section id="album-kegiatan" class="events-group">
+          <h3 class="events-group-title">Album Kegiatan</h3>
+          <ul id="gallery-albums-container" class="album-list">
+            <li><a href="events.html">Buka semua album kegiatan di halaman Events &amp; Activities</a></li>
+          </ul>
+        </section>
+
+        <section id="galeri-foto" class="events-group">
+          <h3 class="events-group-title">Galeri Foto</h3>
+          <div id="gallery-photos-container">
+            <noscript><div class="info-panel"><p>Aktifkan JavaScript untuk memuat galeri foto.</p></div></noscript>
+          </div>
+        </section>
+
+        <section id="galeri-video" class="events-group">
+          <h3 class="events-group-title">Galeri Video (Pemutaran Langsung)</h3>
+          <div id="gallery-videos-container">
+            <noscript><div class="info-panel"><p>Aktifkan JavaScript untuk memuat galeri video.</p></div></noscript>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <dialog id="photo-viewer-dialog">
+      <figure>
+        <img id="photo-viewer-img" src="" alt="">
+        <figcaption id="photo-viewer-caption"></figcaption>
+      </figure>
+      <p class="dialog-actions"><button type="button" id="photo-viewer-close" class="btn btn-primary btn-sm">Tutup</button></p>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>GMIM Martin Luther Warembungan</h3>
+          <p>Gereja Masehi Injili di Minahasa &mdash; Wilayah Warembungan.</p>
+        </div>
+        <div>
+          <h4>Kontak &amp; Lokasi</h4>
+          <address>
+            Jalan Parigi, Desa Warembungan Jaga XII, Kecamatan Pineleng, Kabupaten Minahasa, Sulawesi Utara<br>
+            Telepon / WhatsApp: <a href="tel:+6285399973335">+62 853-9997-3335</a>
+          </address>
+        </div>
+        <div>
+          <h4>Navigasi Cepat</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="ministries.html">Ministries</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="bible.html">Bible Content</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 GMIM Martin Luther Warembungan.</span>
+        <span>Wilayah Warembungan &bull; Sinode GMIM</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/site-data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
