@@ -5,10 +5,8 @@ Letakkan file gambar (`.jpg`/`.webp`/`.png`) di `assets/images/` dan video (`.mp
 ## Foto yang Direferensikan oleh Base HTML & `data/site-data.js`
 
 ### Halaman Utama & Profil
-- `gereja-hero.jpg` (Hero section `index.html`)
-- `pendeta-sambutan.jpg` (Sambutan pendeta `index.html`)
-- `sejarah-gereja.jpg` (Sejarah `about.html`)
-- `pendeta-ketua.jpg` (Profil pendeta `about.html`)
+- `gereja.jpg` (Hero section `index.html` dan sejarah `about.html`)
+- `foto pendeta.jpg` (Sambutan pendeta `index.html` dan profil pendeta `about.html`)
 
 ### Ministries
 - `ministry-anak-1.jpg`, `ministry-anak-2.jpg`
@@ -20,6 +18,8 @@ Letakkan file gambar (`.jpg`/`.webp`/`.png`) di `assets/images/` dan video (`.mp
 - `ministry-komisi-1.jpg`
 
 ### Events & Gallery (Contoh)
+- `open ceremony h2rg.jpg`, `open ceremony h2rg 2.jpg`, `open ceremony h2rg 3.jpg`, `open ceremony h2rg 4.jpg` (Opening Ceremony H2RG 2026)
+- `Pelantikan komosi BIPRA, Penasehat jemaat, KKPJ, komisi kerja, kostor dan pegawai Gereja*.jpg` (Pelantikan pengurus dan pegawai gereja, 27 Desember 2026)
 - `gereja-tampak-depan.jpg`
 - `galeri-ibadah-minggu.jpg`
 - `event-hut-jemaat.jpg`, `event-hut-jemaat-1.jpg`, `event-hut-jemaat-2.jpg`

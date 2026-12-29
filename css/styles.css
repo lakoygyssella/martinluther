@@ -1589,8 +1589,9 @@ ul.timeline li::before {
 /* Tier 1B: Pelayan Khusus Portrait Cards */
 .servant-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 .servant-card {
@@ -1601,6 +1602,7 @@ ul.timeline li::before {
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
+  height: 100%;
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
@@ -1613,16 +1615,19 @@ ul.timeline li::before {
 .servant-photo {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: linear-gradient(145deg, var(--color-burgundy) 0%, var(--color-wine) 100%);
+  background: var(--color-warm-white);
+  color: var(--color-burgundy);
 }
 
 .servant-photo.theme-blue {
-  background: linear-gradient(145deg, var(--color-blue) 0%, var(--color-blue-dark) 100%);
+  color: var(--color-blue);
 }
 
 .servant-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1637,7 +1642,7 @@ ul.timeline li::before {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  color: var(--color-warm-white);
+  color: inherit;
   text-align: center;
   padding: 1rem;
 }
@@ -1659,29 +1664,47 @@ ul.timeline li::before {
 }
 
 .servant-body {
-  padding: 1.35rem;
+  padding: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.35rem;
   flex: 1;
 }
 
-.servant-body h4 {
+.servant-body .servant-name {
   font-size: 1.15rem;
-  margin-bottom: 0.1rem;
+  line-height: 1.3;
+  min-height: 2.6em;
+  margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .servant-role {
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--color-blue);
-  margin-bottom: 0.2rem;
+  line-height: 1.35;
+  min-height: 2.7em;
+  margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
-.servant-scope {
+.servant-description {
   font-size: 0.86rem;
   color: var(--color-muted);
-  margin-bottom: 0.5rem;
+  line-height: 1.45;
+  min-height: 2.9em;
+  margin-bottom: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .servant-actions {
@@ -1693,13 +1716,15 @@ ul.timeline li::before {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  min-height: 2.8rem;
 }
 
-/* Tier 2 & 3: Leader-Only Compact Cards */
+/* Perangkat Pelayanan and Pegawai/Petugas use the same profile card grid. */
 .leader-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 .leader-card {
@@ -2182,6 +2207,11 @@ dialog#profile-modal::backdrop {
 
 /* ===== Responsive ===== */
 @media (max-width: 1024px) {
+  .servant-grid,
+  .leader-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
@@ -2225,6 +2255,11 @@ dialog#profile-modal::backdrop {
 }
 
 @media (max-width: 640px) {
+  .servant-grid,
+  .leader-grid {
+    grid-template-columns: 1fr;
+  }
+
   .header-topbar-inner {
     flex-direction: column;
     align-items: flex-start;

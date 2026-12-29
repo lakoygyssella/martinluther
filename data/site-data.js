@@ -28,6 +28,88 @@ window.MARTIN_LUTHER_DATA = {
    */
   events: [
     {
+      id: "pelantikan-pengurus-gereja-2026",
+      title: "Pelantikan Komisi BIPRA, Penasehat Jemaat, KKPJ, Komisi Kerja, Kostor, dan Pegawai Gereja",
+      status: "past",
+      category: "Pelantikan",
+      year: 2026,
+      date: "2026-12-27",
+      dateLabel: "Minggu, 27 Desember 2026",
+      time: "12:39 WITA",
+      location: "Gedung Gereja GMIM Martin Luther Warembungan",
+      summary: "Dokumentasi pelantikan Komisi BIPRA, Penasehat Jemaat, KKPJ, Komisi Kerja, Kostor, dan Pegawai Gereja.",
+      description: [
+        "Pelantikan Komisi BIPRA, Penasehat Jemaat, KKPJ, Komisi Kerja, Kostor, dan Pegawai Gereja dilaksanakan pada Minggu, 27 Desember 2026.",
+        "Album ini memuat dokumentasi ibadah, prosesi pelantikan, dan foto bersama."
+      ],
+      coverImage: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%203.jpg",
+      coverAlt: "Foto bersama pada pelantikan pengurus dan pegawai Gereja Martin Luther",
+      photos: [
+        {
+          src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja.jpg",
+          alt: "Jemaat mengikuti ibadah pelantikan di dalam gereja",
+          caption: "Suasana ibadah dan pelantikan."
+        },
+        {
+          src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%202.jpg",
+          alt: "Prosesi penyerahan berkas dalam pelantikan",
+          caption: "Prosesi penyerahan berkas kepada pelayan yang dilantik."
+        },
+        {
+          src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%203.jpg",
+          alt: "Foto bersama pelayan dan jemaat setelah pelantikan",
+          caption: "Foto bersama setelah pelantikan."
+        },
+        {
+          src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%204.jpg",
+          alt: "Foto bersama para pelayan dan peserta pelantikan",
+          caption: "Kebersamaan para pelayan dan peserta."
+        }
+      ],
+      videos: []
+    },
+    {
+      id: "opening-ceremony-h2rg-2026",
+      title: "OPENING CEREMONY H2RG 2026",
+      status: "past",
+      category: "Kegiatan",
+      year: 2026,
+      date: "2026-02-21",
+      dateLabel: "Sabtu, 21 Februari 2026",
+      time: "06.00 - 12.00 WITA",
+      location: "Gedung Gereja GMIM Martin Luther Warembungan",
+      summary: "Dokumentasi Opening Ceremony H2RG 2026 Jemaat GMIM Martin Luther Warembungan.",
+      description: [
+        "Opening Ceremony H2RG 2026 dilaksanakan pada Sabtu, 21 Februari 2026.",
+        "Dokumentasi foto menampilkan kebersamaan peserta dan suasana kegiatan."
+      ],
+      coverImage: "assets/images/open%20ceremony%20h2rg%202.jpg",
+      coverAlt: "Foto bersama peserta Opening Ceremony H2RG 2026 di GMIM Martin Luther Warembungan",
+      photos: [
+        {
+          src: "assets/images/open%20ceremony%20h2rg.jpg",
+          alt: "Foto bersama peserta dan panitia Opening Ceremony H2RG 2026",
+          caption: "Foto bersama peserta dan panitia H2RG 2026."
+        },
+        {
+          src: "assets/images/open%20ceremony%20h2rg%202.jpg",
+          alt: "Foto bersama peserta dan pelayan pada Opening Ceremony H2RG 2026",
+          caption: "Kebersamaan peserta dan pelayan jemaat."
+        },
+        {
+          src: "assets/images/open%20ceremony%20h2rg%203.jpg",
+          alt: "Dokumentasi suasana kegiatan H2RG 2026 di area gereja",
+          caption: "Suasana kegiatan bersama peserta H2RG 2026."
+        },
+        {
+          src: "assets/images/open%20ceremony%20h2rg%204.jpg",
+          alt: "Peserta mengikuti kegiatan kebersamaan H2RG 2026",
+          caption: "Kebersamaan peserta dalam rangkaian H2RG 2026."
+        }
+      ],
+      videos: []
+    },
+    {
       id: "ibadah-syukur-hut-jemaat-2026",
       title: "Ibadah Syukur HUT Jemaat GMIM Martin Luther Warembungan",
       status: "upcoming",
@@ -312,6 +394,86 @@ window.MARTIN_LUTHER_DATA = {
    */
   gallery: [
     {
+      id: "gal-pelantikan-pengurus-gereja-2026-1",
+      type: "photo",
+      category: "Pelantikan",
+      title: "Pelantikan Pengurus Gereja — Ibadah",
+      date: "2026-12-27",
+      src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja.jpg",
+      alt: "Jemaat mengikuti ibadah pelantikan di dalam gereja",
+      caption: "Suasana ibadah dan pelantikan."
+    },
+    {
+      id: "gal-pelantikan-pengurus-gereja-2026-2",
+      type: "photo",
+      category: "Pelantikan",
+      title: "Pelantikan Pengurus Gereja — Prosesi",
+      date: "2026-12-27",
+      src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%202.jpg",
+      alt: "Prosesi penyerahan berkas dalam pelantikan",
+      caption: "Prosesi penyerahan berkas kepada pelayan yang dilantik."
+    },
+    {
+      id: "gal-pelantikan-pengurus-gereja-2026-3",
+      type: "photo",
+      category: "Pelantikan",
+      title: "Pelantikan Pengurus Gereja — Foto Bersama",
+      date: "2026-12-27",
+      src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%203.jpg",
+      alt: "Foto bersama pelayan dan jemaat setelah pelantikan",
+      caption: "Foto bersama setelah pelantikan."
+    },
+    {
+      id: "gal-pelantikan-pengurus-gereja-2026-4",
+      type: "photo",
+      category: "Pelantikan",
+      title: "Pelantikan Pengurus Gereja — Kebersamaan",
+      date: "2026-12-27",
+      src: "assets/images/Pelantikan%20komosi%20BIPRA,%20Penasehat%20jemaat,%20KKPJ,%20komisi%20kerja,%20kostor%20dan%20pegawai%20Gereja%204.jpg",
+      alt: "Foto bersama para pelayan dan peserta pelantikan",
+      caption: "Kebersamaan para pelayan dan peserta."
+    },
+    {
+      id: "gal-h2rg-2026-1",
+      type: "photo",
+      category: "Kegiatan",
+      title: "Opening Ceremony H2RG 2026 — Foto Bersama",
+      date: "2026-02-21",
+      src: "assets/images/open%20ceremony%20h2rg.jpg",
+      alt: "Foto bersama peserta dan panitia Opening Ceremony H2RG 2026",
+      caption: "Foto bersama peserta dan panitia H2RG 2026."
+    },
+    {
+      id: "gal-h2rg-2026-2",
+      type: "photo",
+      category: "Kegiatan",
+      title: "Opening Ceremony H2RG 2026 — Peserta",
+      date: "2026-02-21",
+      src: "assets/images/open%20ceremony%20h2rg%202.jpg",
+      alt: "Foto bersama peserta dan pelayan pada Opening Ceremony H2RG 2026",
+      caption: "Kebersamaan peserta dan pelayan jemaat."
+    },
+    {
+      id: "gal-h2rg-2026-3",
+      type: "photo",
+      category: "Kegiatan",
+      title: "Opening Ceremony H2RG 2026 — Suasana Kegiatan",
+      date: "2026-02-21",
+      src: "assets/images/open%20ceremony%20h2rg%203.jpg",
+      alt: "Dokumentasi suasana kegiatan H2RG 2026 di area gereja",
+      caption: "Suasana kegiatan bersama peserta H2RG 2026."
+    },
+    {
+      id: "gal-h2rg-2026-4",
+      type: "photo",
+      category: "Kegiatan",
+      title: "Opening Ceremony H2RG 2026 — Kebersamaan",
+      date: "2026-02-21",
+      src: "assets/images/open%20ceremony%20h2rg%204.jpg",
+      alt: "Peserta mengikuti kegiatan kebersamaan H2RG 2026",
+      caption: "Kebersamaan peserta dalam rangkaian H2RG 2026."
+    },
+    {
       id: "gal-1",
       type: "photo",
       category: "Gereja",
@@ -465,7 +627,7 @@ window.MARTIN_LUTHER_DATA = {
           role: "Ketua BPMJ & Pendeta Jemaat",
           scope: "Pelayanan Firman & Penggembalaan Jemaat",
           period: "[Periode Pelayanan]",
-          photo: "assets/images/pendeta-ketua.jpg",
+          photo: "assets/images/foto%20pendeta.jpg",
           bio: "Memimpin pelayanan firman, penggembalaan, sakramen, dan koordinasi Badan Pekerja Majelis Jemaat (BPMJ) GMIM Martin Luther Warembungan.",
           note: "Profil utama Pelayan Khusus. Tambahkan riwayat pelayanan & ayat favorit sesuai data resmi."
         }
@@ -473,76 +635,64 @@ window.MARTIN_LUTHER_DATA = {
       penatua: [
         {
           id: "pnt-yuddi-robot",
-          name: "Pnt. Yuddi Robot, SH.",
+          name: "Pnt. Yuddi Robot",
           initials: "YR",
           group: "Penatua",
-          role: "Penatua & Sekretaris BPMJ",
-          scope: "Badan Pekerja Majelis Jemaat",
-          period: "[Periode Pelayanan]",
-          photo: "assets/images/pelayan-yuddi-robot.jpg",
-          bio: "Melayani sebagai Penatua dan Sekretaris BPMJ GMIM Martin Luther Warembungan. Pada tahun 2022 ia juga masuk daftar nominator Badan Pekerja Majelis Sinode GMIM.",
-          note: "Data publik: Nominator BPMS GMIM (2022)."
-        },
-        {
-          id: "pnt-kolom-1",
-          name: "[Nama Penatua Kolom 1]",
-          initials: "P1",
-          group: "Penatua",
           role: "Penatua Kolom 1",
-          scope: "Kolom 1 (Ibadah Kamis)",
-          period: "[Periode Pelayanan]",
-          photo: "assets/images/pelayan-pnt-kolom1.jpg",
-          bio: "Mendampingi jemaat Kolom 1 dalam penggembalaan, ibadah kolom setiap Kamis, serta pelayanan sakramen dan pastoral.",
-          note: "Ganti dengan nama & foto resmi Penatua Kolom 1."
+          scope: "Kolom 1",
+          period: "2027–2031",
+          photo: "assets/images/pelayan-yuddi-robot.jpg",
+          bio: "Pelayanan & Penggembalaan Warga Kolom.",
+          note: "Terpilih sebagai Penatua Kolom 1 untuk tahun pelayanan 2027–2031."
         },
         {
           id: "pnt-kolom-2",
-          name: "[Nama Penatua Kolom 2]",
-          initials: "P2",
+          name: "Pnt. Ferdinand Lapod",
+          initials: "FL",
           group: "Penatua",
           role: "Penatua Kolom 2",
           scope: "Kolom 2 (Ibadah Kamis)",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-pnt-kolom2.jpg",
-          bio: "Mendampingi jemaat Kolom 2 dalam penggembalaan, ibadah kolom setiap Kamis, serta pelayanan sakramen dan pastoral.",
-          note: "Ganti dengan nama & foto resmi Penatua Kolom 2."
+          bio: "Pelayanan & Penggembalaan Warga Kolom.",
+          note: "Terpilih sebagai Penatua Kolom 2 untuk tahun pelayanan 2027–2031."
         }
       ],
       diaken: [
         {
           id: "dkn-kolom-1",
-          name: "[Nama Diaken Kolom 1]",
-          initials: "D1",
+          name: "Dkn. Clift Pitoy",
+          initials: "CP",
           group: "Diaken (Syamas)",
           role: "Diaken Kolom 1",
           scope: "Diakonia & Perbendaharaan Kolom 1",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-dkn-kolom1.jpg",
-          bio: "Melayani dalam pelayanan diakonia jemaat termasuk kunjungan orang sakit, bantuan duka, dan diakonia Natal di lingkungan Kolom 1.",
-          note: "Ganti dengan nama & foto resmi Diaken (Syamas) Kolom 1."
+          bio: "Diakonia & Perbendaharaan.",
+          note: "Terpilih sebagai Diaken Kolom 1 untuk tahun pelayanan 2027–2031."
         },
         {
           id: "dkn-kolom-2",
-          name: "[Nama Diaken Kolom 2]",
-          initials: "D2",
+          name: "Dkn. Okland Denny Rumambi",
+          initials: "OR",
           group: "Diaken (Syamas)",
           role: "Diaken Kolom 2",
           scope: "Diakonia & Perbendaharaan Kolom 2",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-dkn-kolom2.jpg",
-          bio: "Melayani dalam pelayanan diakonia jemaat termasuk kunjungan orang sakit, bantuan duka, dan diakonia Natal di lingkungan Kolom 2.",
-          note: "Ganti dengan nama & foto resmi Diaken (Syamas) Kolom 2."
+          bio: "Diakonia & Perbendaharaan.",
+          note: "Terpilih sebagai Diaken Kolom 2 untuk tahun pelayanan 2027–2031."
         }
       ],
       kategorial: [
         {
           id: "kat-pkb",
-          name: "[Nama Ketua Komisi PKB]",
+          name: "Djoni Sumarauw",
           initials: "PB",
           group: "Komisi Kategorial",
-          role: "Ketua Komisi PKB",
+          role: "Ketua Kompelka Pria Kaum Bapa (PKB)",
           scope: "Pria / Kaum Bapa",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-pkb.jpg",
           bio: "Memimpin pelayanan kategorial Pria / Kaum Bapa dalam persekutuan, pembinaan iman, kesaksian pujian, dan pelayanan jemaat.",
           ministryUrl: "ministries/pria.html",
@@ -550,12 +700,12 @@ window.MARTIN_LUTHER_DATA = {
         },
         {
           id: "kat-wki",
-          name: "[Nama Ketua Komisi WKI]",
+          name: "Jeane Kaunang",
           initials: "WK",
           group: "Komisi Kategorial",
-          role: "Ketua Komisi WKI",
+          role: "Ketua Kompelka Wanita Kaum Ibu (WKI)",
           scope: "Wanita / Kaum Ibu",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-wki.jpg",
           bio: "Memimpin pelayanan kategorial Wanita / Kaum Ibu dalam doa, pembinaan keluarga Kristen, dan kepedulian diakonia.",
           ministryUrl: "ministries/wanita.html",
@@ -563,12 +713,12 @@ window.MARTIN_LUTHER_DATA = {
         },
         {
           id: "kat-pemuda",
-          name: "[Nama Ketua Komisi Pemuda]",
+          name: "Constantinopel Yuan Robot",
           initials: "PM",
           group: "Komisi Kategorial",
-          role: "Ketua Komisi Pemuda",
+          role: "Ketua Kompelka Pemuda",
           scope: "Pemuda Jemaat",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-pemuda.jpg",
           bio: "Memimpin generasi muda GMIM Martin Luther Warembungan dalam ibadah, pembinaan kepemimpinan, musik, dan pelayanan kreatif.",
           ministryUrl: "ministries/pemuda.html",
@@ -576,12 +726,12 @@ window.MARTIN_LUTHER_DATA = {
         },
         {
           id: "kat-remaja",
-          name: "[Nama Ketua Komisi Remaja]",
+          name: "Gabriella Watupongoh",
           initials: "RM",
           group: "Komisi Kategorial",
-          role: "Ketua Komisi Remaja",
+          role: "Ketua Kompelka Remaja",
           scope: "Remaja Jemaat",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-remaja.jpg",
           bio: "Mendampingi remaja jemaat dalam pertumbuhan iman, pembentukan karakter Kristen, dan persekutuan yang sehat.",
           ministryUrl: "ministries/remaja.html",
@@ -589,16 +739,77 @@ window.MARTIN_LUTHER_DATA = {
         },
         {
           id: "kat-anak",
-          name: "[Nama Ketua Komisi Anak]",
+          name: "Angelina Lontoh",
           initials: "AN",
           group: "Komisi Kategorial",
-          role: "Ketua Komisi Anak (ASM)",
+          role: "Ketua Kompelka Anak Sekolah Minggu (ASM)",
           scope: "Pelayanan Anak / Sekolah Minggu",
-          period: "[Periode Pelayanan]",
+          period: "2027–2031",
           photo: "assets/images/pelayan-anak.jpg",
           bio: "Mengkoordinasikan pembinaan iman anak-anak jemaat melalui ibadah sekolah minggu, cerita Alkitab, dan kegiatan kreatif.",
           ministryUrl: "ministries/anak.html",
           ministryLabel: "Halaman Pelayanan Anak"
+        }
+      ]
+    },
+
+    kompelkaBipra: {
+      period: "2027–2031",
+      groups: [
+        {
+          id: "pkb",
+          abbreviation: "PKB",
+          name: "Kompelka Pria Kaum Bapa (PKB)",
+          officers: [
+            { role: "Ketua", name: "Djoni Sumarauw" },
+            { role: "Wakil Ketua", name: "Franklyn Audy Lantang" },
+            { role: "Sekretaris", name: "Gerardi Tulung" },
+            { role: "Ass. Bendahara", name: "Billova Marco Golose" }
+          ]
+        },
+        {
+          id: "wki",
+          abbreviation: "WKI",
+          name: "Kompelka Wanita Kaum Ibu (WKI)",
+          officers: [
+            { role: "Ketua", name: "Jeane Kaunang" },
+            { role: "Wakil Ketua", name: "Irma Lumintang" },
+            { role: "Sekretaris", name: "Rini Mandey" },
+            { role: "Ass. Bendahara", name: "Novi Nonce Wungow" }
+          ]
+        },
+        {
+          id: "pemuda",
+          abbreviation: "Pemuda",
+          name: "Kompelka Pemuda",
+          officers: [
+            { role: "Ketua", name: "Constantinopel Yuan Robot" },
+            { role: "Wakil Ketua", name: "Bella Lorenza Liando" },
+            { role: "Sekretaris", name: "Lavechia Lantang" },
+            { role: "Ass. Bendahara", name: "Monica Akland Rumambi" }
+          ]
+        },
+        {
+          id: "remaja",
+          abbreviation: "Remaja",
+          name: "Kompelka Remaja",
+          officers: [
+            { role: "Ketua", name: "Gabriella Watupongoh" },
+            { role: "Wakil Ketua", name: "Yobartin Komaling" },
+            { role: "Sekretaris", name: "Ericksyal Sumarauw" },
+            { role: "Ass. Bendahara", name: "Virginia Rebecka Golose" }
+          ]
+        },
+        {
+          id: "asm",
+          abbreviation: "ASM",
+          name: "Kompelka Anak Sekolah Minggu (ASM)",
+          officers: [
+            { role: "Ketua", name: "Angelina Lontoh" },
+            { role: "Wakil Ketua", name: "Conny Sisca Liuw" },
+            { role: "Sekretaris", name: "Clayne Lasut" },
+            { role: "Ass. Bendahara", name: "Margarerha Kalesaran" }
+          ]
         }
       ]
     },

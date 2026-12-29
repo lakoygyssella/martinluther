@@ -80,7 +80,7 @@
   }
 
   function getPersonPhotoSrc(person) {
-    if (!person) return "";
+    if (!person || person.group !== "Pendeta") return "";
     var custom = loadCustomProfilePhotos();
     if (person.id && custom[person.id]) {
       return custom[person.id];
@@ -956,30 +956,35 @@
     if (!modal || !person) return;
 
     var isBlue = person.group === "Diaken (Syamas)" || person.group === "Pegawai & Petugas";
+    var isPastor = person.group === "Pendeta";
     var headClass = isBlue ? "profile-modal-head theme-blue" : "profile-modal-head";
     var initials = person.initials || "GM";
     var photoSrc = getPersonPhotoSrc(person);
-    var hasCustomPhoto = Boolean(loadCustomProfilePhotos()[person.id]);
+    var hasCustomPhoto = isPastor && Boolean(loadCustomProfilePhotos()[person.id]);
 
     modal.innerHTML =
       "<div class=\"" + headClass + "\">" +
-      "<div class=\"profile-modal-avatar\">" +
-      "<span>" + escapeHtml(initials) + "</span>" +
-      (photoSrc ? "<img src=\"" + escapeHtml(photoSrc) + "\" alt=\"" + escapeHtml(person.name) + "\" data-monogram=\"true\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;\">" : "") +
-      "</div>" +
+      (isPastor
+        ? "<div class=\"profile-modal-avatar\">" +
+          "<span>" + escapeHtml(initials) + "</span>" +
+          (photoSrc ? "<img src=\"" + escapeHtml(photoSrc) + "\" alt=\"" + escapeHtml(person.name) + "\" data-monogram=\"true\" style=\"position:absolute;inset:0;width:100%;height:100%;object-fit:cover;\">" : "") +
+          "</div>"
+        : "") +
       "<div>" +
       "<h3>" + escapeHtml(person.name) + "</h3>" +
       "<p>" + escapeHtml(person.role) + "</p>" +
       "</div>" +
       "</div>" +
       "<div class=\"profile-modal-body\">" +
-      "<div class=\"profile-photo-controls\">" +
-      "<input type=\"file\" id=\"profile-photo-input\" accept=\"image/*\" hidden>" +
-      "<button type=\"button\" class=\"btn btn-outline-blue btn-sm\" id=\"profile-photo-upload-btn\">" + (hasCustomPhoto ? "Ganti Foto Profil" : "Tambah Foto Profil") + "</button>" +
-      (hasCustomPhoto ? "<button type=\"button\" class=\"btn btn-outline btn-sm\" id=\"profile-photo-remove-btn\">Hapus Foto</button>" : "") +
-      "<p class=\"profile-photo-hint\">Tersimpan otomatis di browser ini.</p>" +
-      "<p class=\"profile-photo-status\" id=\"profile-photo-status\" hidden></p>" +
-      "</div>" +
+      (isPastor
+        ? "<div class=\"profile-photo-controls\">" +
+          "<input type=\"file\" id=\"profile-photo-input\" accept=\"image/*\" hidden>" +
+          "<button type=\"button\" class=\"btn btn-outline-blue btn-sm\" id=\"profile-photo-upload-btn\">" + (hasCustomPhoto ? "Ganti Foto Profil" : "Tambah Foto Profil") + "</button>" +
+          (hasCustomPhoto ? "<button type=\"button\" class=\"btn btn-outline btn-sm\" id=\"profile-photo-remove-btn\">Hapus Foto</button>" : "") +
+          "<p class=\"profile-photo-hint\">Tersimpan otomatis di browser ini.</p>" +
+          "<p class=\"profile-photo-status\" id=\"profile-photo-status\" hidden></p>" +
+          "</div>"
+        : "") +
       "<dl class=\"profile-modal-meta\">" +
       "<div><dt>Kelompok</dt><dd>" + escapeHtml(person.group) + "</dd></div>" +
       "<div><dt>Periode / Status</dt><dd>" + escapeHtml(person.period || "-") + "</dd></div>" +
@@ -1069,22 +1074,26 @@
   function renderServantCardHtml(person, themeBlue) {
     var photoClass = themeBlue ? "servant-photo theme-blue" : "servant-photo";
     var badgeClass = themeBlue ? "badge badge-blue" : "badge badge-category";
+    var photoSrc = getPersonPhotoSrc(person);
+    var photoHtml =
+      "<div class=\"" + photoClass + "\">" +
+        "<div class=\"servant-monogram\">" +
+        "<span class=\"servant-monogram-letters\">" + escapeHtml(person.initials || "GM") + "</span>" +
+        "</div>" +
+        (photoSrc
+          ? "<img src=\"" + escapeHtml(photoSrc) + "\" alt=\"" + escapeHtml(person.name) + "\" data-monogram=\"true\" loading=\"lazy\" decoding=\"async\">"
+          : "") +
+      "</div>";
     return (
       "<article class=\"servant-card\">" +
-      "<div class=\"" + photoClass + "\">" +
-      "<div class=\"servant-monogram\">" +
-      "<span class=\"servant-monogram-letters\">" + escapeHtml(person.initials || "GM") + "</span>" +
-      "<span class=\"servant-monogram-sub\">" + escapeHtml(person.group) + "</span>" +
-      "</div>" +
-      "<img src=\"" + escapeHtml(getPersonPhotoSrc(person)) + "\" alt=\"" + escapeHtml(person.name) + "\" data-monogram=\"true\" style=\"position:relative;z-index:1;\">" +
-      "</div>" +
+      photoHtml +
       "<div class=\"servant-body\">" +
       "<div class=\"badge-row\"><span class=\"" + badgeClass + "\">" + escapeHtml(person.group) + "</span></div>" +
-      "<h4>" + escapeHtml(person.name) + "</h4>" +
+      "<h4 class=\"servant-name\">" + escapeHtml(person.name) + "</h4>" +
       "<p class=\"servant-role\">" + escapeHtml(person.role) + "</p>" +
-      "<p class=\"servant-scope\">" + escapeHtml(person.scope) + "</p>" +
+      "<p class=\"servant-description\">" + escapeHtml(person.bio || person.scope || "") + "</p>" +
       "<div class=\"servant-actions\">" +
-      "<button type=\"button\" class=\"link-btn js-open-profile\" data-id=\"" + escapeHtml(person.id) + "\">Lihat Profil &rarr;</button>" +
+      "<button type=\"button\" class=\"link-btn js-open-profile\" data-id=\"" + escapeHtml(person.id) + "\">Lihat Profil</button>" +
       (person.ministryUrl ? "<a href=\"" + escapeHtml(person.ministryUrl) + "\" class=\"card-meta\">Halaman &nearr;</a>" : "") +
       "</div>" +
       "</div>" +
@@ -1093,20 +1102,7 @@
   }
 
   function renderLeaderCardHtml(person, themeBlue) {
-    var cardClass = themeBlue ? "leader-card theme-blue" : "leader-card";
-    return (
-      "<article class=\"" + cardClass + "\">" +
-      "<div class=\"leader-avatar\">" +
-      "<span>" + escapeHtml(person.initials || "GM") + "</span>" +
-      "<img src=\"" + escapeHtml(getPersonPhotoSrc(person)) + "\" alt=\"" + escapeHtml(person.name) + "\" data-monogram=\"true\" style=\"position:absolute;inset:0;\">" +
-      "</div>" +
-      "<div class=\"leader-info\">" +
-      "<h4>" + escapeHtml(person.role) + "</h4>" +
-      "<p>" + escapeHtml(person.name) + "</p>" +
-      "<button type=\"button\" class=\"link-btn js-open-profile\" data-id=\"" + escapeHtml(person.id) + "\">Lihat Profil &rarr;</button>" +
-      "</div>" +
-      "</article>"
-    );
+    return renderServantCardHtml(person, themeBlue);
   }
 
   function bindProfileButtons(root, map, onPhotoUpdated) {
@@ -1163,25 +1159,9 @@
           html +=
             "<section class=\"tier-block\">" +
             "<div class=\"tier-heading\"><h3>1. Pendeta</h3><span class=\"tier-note\">Pelayan Khusus &bull; Penggembalaan Utama</span></div>" +
-            "<article class=\"spotlight-card\">" +
-            "<div class=\"spotlight-media\">" +
-            "<div class=\"servant-monogram\">" +
-            "<span class=\"servant-monogram-letters\">" + escapeHtml(p.initials) + "</span>" +
-            "<span class=\"servant-monogram-sub\">Pendeta Jemaat</span>" +
+            "<div class=\"servant-grid\">" +
+            renderServantCardHtml(p, false) +
             "</div>" +
-            "<img src=\"" + escapeHtml(getPersonPhotoSrc(p)) + "\" alt=\"" + escapeHtml(p.name) + "\" data-monogram=\"true\" style=\"position:relative;z-index:1;\">" +
-            "</div>" +
-            "<div class=\"spotlight-content\">" +
-            "<span class=\"eyebrow\">Pelayan Khusus</span>" +
-            "<h4>" + escapeHtml(p.name) + "</h4>" +
-            "<p class=\"spotlight-role\">" + escapeHtml(p.role) + "</p>" +
-            "<p>" + escapeHtml(p.bio) + "</p>" +
-            "<div class=\"btn-group\">" +
-            "<button type=\"button\" class=\"btn btn-primary btn-sm js-open-profile\" data-id=\"" + escapeHtml(p.id) + "\">Lihat Profil Lengkap</button>" +
-            "<a href=\"about.html#struktur-organisasi\" class=\"btn btn-outline-blue btn-sm\">Struktur BPMJ</a>" +
-            "</div>" +
-            "</div>" +
-            "</article>" +
             "</section>";
         }
       }
@@ -1210,6 +1190,27 @@
           "<div class=\"tier-heading\"><h3>4. Komisi Pelayanan Kategorial</h3><span class=\"tier-note\">PKB &bull; WKI &bull; Pemuda &bull; Remaja &bull; Anak</span></div>" +
           "<div class=\"servant-grid\">" +
           s.pelayanKhusus.kategorial.map(function (p) { return renderServantCardHtml(p, false); }).join("") +
+          "</div></section>";
+      }
+
+      if ((activeFilter === "all" || activeFilter === "bipra") && s.kompelkaBipra) {
+        html +=
+          "<section class=\"tier-block\">" +
+          "<div class=\"tier-heading\"><h3>Kompelka BIPRA Terpilih</h3><span class=\"tier-note\">Tahun Pelayanan " + escapeHtml(s.kompelkaBipra.period) + "</span></div>" +
+          "<div class=\"card-grid-2\">" +
+          s.kompelkaBipra.groups.map(function (group) {
+            return (
+              "<article class=\"card\">" +
+              "<div class=\"badge-row\"><span class=\"badge badge-category\">" + escapeHtml(group.abbreviation) + "</span></div>" +
+              "<h4>" + escapeHtml(group.name) + "</h4>" +
+              "<dl class=\"info-list\">" +
+              group.officers.map(function (officer) {
+                return "<dt>" + escapeHtml(officer.role) + "</dt><dd>" + escapeHtml(officer.name) + "</dd>";
+              }).join("") +
+              "</dl>" +
+              "</article>"
+            );
+          }).join("") +
           "</div></section>";
       }
 
