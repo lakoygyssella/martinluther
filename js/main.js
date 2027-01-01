@@ -250,31 +250,151 @@
 
     var latestEventsEl = document.getElementById("home-latest-events");
     if (latestEventsEl) {
-      var topEvents = data.events.slice(0, 3);
-      latestEventsEl.innerHTML = topEvents.map(function (ev) {
-        var detailHref = "events/event-detail.html?id=" + encodeURIComponent(ev.id);
-        var waText = ev.title + "\nTanggal: " + ev.dateLabel + "\nLokasi: " + ev.location;
-        var badgeClass = ev.status === "upcoming" ? "badge-upcoming" : "badge-past";
-        var statusLabel = ev.status === "upcoming" ? "Mendatang" : "Arsip";
-        return (
-          "<article class=\"card\">" +
-          "<figure class=\"card-media\"><img src=\"" + escapeHtml(ev.coverImage) + "\" alt=\"" + escapeHtml(ev.coverAlt) + "\"></figure>" +
-          "<div class=\"badge-row\">" +
-          "<span class=\"badge " + badgeClass + "\">" + escapeHtml(statusLabel) + "</span>" +
-          "<span class=\"badge badge-category\">" + escapeHtml(ev.category) + "</span>" +
-          "</div>" +
-          "<h3><a href=\"" + detailHref + "\">" + escapeHtml(ev.title) + "</a></h3>" +
-          "<p class=\"card-meta\"><strong>Tanggal:</strong> <time datetime=\"" + escapeHtml(ev.date) + "\">" + escapeHtml(ev.dateLabel) + "</time><br>" +
-          "<strong>Lokasi:</strong> " + escapeHtml(ev.location) + "</p>" +
-          "<p>" + escapeHtml(ev.summary) + "</p>" +
-          "<div class=\"card-footer\">" +
-          "<a href=\"" + detailHref + "\">Detail Kegiatan &rarr;</a>" +
-          "<a href=\"" + escapeHtml(buildWhatsAppUrl(waText)) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Share WA</a>" +
-          "</div>" +
-          "</article>"
-        );
-      }).join("");
-      applyImagePlaceholders(latestEventsEl);
+      function findAvailableEventMedia(ev, done) {
+        var imageCandidates = [];
+        function addImage(src, alt) {
+          if (src && !imageCandidates.some(function (item) { return item.src === src; })) {
+            imageCandidates.push({ src: src, alt: alt || ev.title });
+          }
+        }
+        addImage(ev.coverImage, ev.coverAlt);
+        (ev.photos || []).forEach(function (photo) { addImage(photo.src, photo.alt); });
+        (ev.videos || []).forEach(function (video) { addImage(video.poster, video.title); });
+
+        function tryImage(index) {
+          if (index >= imageCandidates.length) {
+            tryVideo(0);
+            return;
+          }
+          var candidate = imageCandidates[index];
+          var image = new Image();
+          image.onload = function () {
+            done({ type: "image", src: candidate.src, alt: candidate.alt });
+          };
+          image.onerror = function () { tryImage(index + 1); };
+          image.src = candidate.src;
+        }
+
+        function tryVideo(index) {
+          var videos = ev.videos || [];
+          if (index >= videos.length) {
+            done(null);
+            return;
+          }
+          var item = videos[index];
+          if (!item.src) {
+            tryVideo(index + 1);
+            return;
+          }
+          var video = document.createElement("video");
+          var settled = false;
+          function finish(media) {
+            if (settled) return;
+            settled = true;
+            done(media);
+          }
+          video.preload = "metadata";
+          video.onloadedmetadata = function () {
+            finish({ type: "video", src: item.src, poster: item.poster || "", alt: item.title || ev.title });
+          };
+          video.onerror = function () {
+            if (settled) return;
+            settled = true;
+            tryVideo(index + 1);
+          };
+          video.src = item.src;
+          video.load();
+        }
+
+        tryImage(0);
+      }
+
+      function renderLatestEvents(entries) {
+        var orderedEntries = entries.sort(function (a, b) {
+          return Number(Boolean(b.media)) - Number(Boolean(a.media)) || a.index - b.index;
+        });
+        var mediaEntries = orderedEntries.filter(function (entry) { return entry.media; });
+        var textEntries = orderedEntries.filter(function (entry) { return !entry.media; });
+
+        function eventStatusBadge(ev) {
+          var badgeClass = ev.status === "upcoming" ? "badge-upcoming" : "badge-past";
+          var statusLabel = ev.status === "upcoming" ? "Mendatang" : "Arsip";
+          return "<span class=\"badge " + badgeClass + "\">" + escapeHtml(statusLabel) + "</span>";
+        }
+
+        function renderMediaEvent(entry) {
+          var ev = entry.event;
+          var detailHref = "events/event-detail.html?id=" + encodeURIComponent(ev.id);
+          var waText = ev.title + "\nTanggal: " + ev.dateLabel + "\nLokasi: " + ev.location;
+          var mediaMarkup = entry.media.type === "video"
+            ? "<figure class=\"card-media\"><video controls preload=\"metadata\" poster=\"" + escapeHtml(entry.media.poster) + "\" aria-label=\"" + escapeHtml(entry.media.alt) + "\"><source src=\"" + escapeHtml(entry.media.src) + "\" type=\"video/mp4\">Browser Anda tidak mendukung pemutaran video.</video></figure>"
+            : "<figure class=\"card-media\"><img src=\"" + escapeHtml(entry.media.src) + "\" alt=\"" + escapeHtml(entry.media.alt) + "\"></figure>";
+          return (
+            "<article class=\"card home-event-card\">" +
+            mediaMarkup +
+            "<div class=\"badge-row\">" +
+            eventStatusBadge(ev) +
+            "<span class=\"badge badge-category\">" + escapeHtml(ev.category) + "</span>" +
+            "</div>" +
+            "<h3><a href=\"" + detailHref + "\">" + escapeHtml(ev.title) + "</a></h3>" +
+            "<p class=\"card-meta\"><strong>Tanggal:</strong> <time datetime=\"" + escapeHtml(ev.date) + "\">" + escapeHtml(ev.dateLabel) + "</time><br>" +
+            "<strong>Lokasi:</strong> " + escapeHtml(ev.location) + "</p>" +
+            "<p>" + escapeHtml(ev.summary) + "</p>" +
+            "<div class=\"card-footer\">" +
+            "<a href=\"" + detailHref + "\">Detail Kegiatan &rarr;</a>" +
+            "<a href=\"" + escapeHtml(buildWhatsAppUrl(waText)) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Share WA</a>" +
+            "</div>" +
+            "</article>"
+          );
+        }
+
+        function renderTextEvent(entry) {
+          var ev = entry.event;
+          var detailHref = "events/event-detail.html?id=" + encodeURIComponent(ev.id);
+          return (
+            "<article class=\"home-text-event-card\">" +
+            "<div class=\"badge-row\">" + eventStatusBadge(ev) +
+            "<span class=\"badge badge-category\">" + escapeHtml(ev.category) + "</span></div>" +
+            "<h4><a href=\"" + detailHref + "\">" + escapeHtml(ev.title) + "</a></h4>" +
+            "<p class=\"card-meta\"><time datetime=\"" + escapeHtml(ev.date) + "\">" + escapeHtml(ev.dateLabel) + "</time></p>" +
+            "<p>" + escapeHtml(ev.summary) + "</p>" +
+            "<a href=\"" + detailHref + "\">Detail Kegiatan &rarr;</a>" +
+            "</article>"
+          );
+        }
+
+        var groups = "";
+        if (mediaEntries.length) {
+          groups +=
+            "<section class=\"home-event-group\">" +
+            "<h3 class=\"home-event-group-title\">Kegiatan dengan Dokumentasi Foto / Video</h3>" +
+            "<div class=\"card-grid\">" + mediaEntries.map(renderMediaEvent).join("") + "</div>" +
+            "</section>";
+        }
+        if (textEntries.length) {
+          groups +=
+            "<section class=\"home-event-group\">" +
+            "<h3 class=\"home-event-group-title\">Kegiatan Lainnya</h3>" +
+            "<div class=\"home-text-event-grid\">" + textEntries.map(renderTextEvent).join("") + "</div>" +
+            "</section>";
+        }
+        latestEventsEl.innerHTML = groups || "<div class=\"info-panel\"><p>Belum ada kegiatan. <a href=\"events.html\">Lihat semua kegiatan &amp; arsip jemaat.</a></p></div>";
+        applyImagePlaceholders(latestEventsEl);
+      }
+
+      if (data.events.length) {
+        var eventEntries = new Array(data.events.length);
+        var pendingMedia = data.events.length;
+        data.events.forEach(function (ev, index) {
+          findAvailableEventMedia(ev, function (media) {
+            eventEntries[index] = { event: ev, media: media, index: index };
+            pendingMedia -= 1;
+            if (pendingMedia === 0) renderLatestEvents(eventEntries);
+          });
+        });
+      } else {
+        latestEventsEl.innerHTML = "<div class=\"info-panel\"><p>Belum ada kegiatan. <a href=\"events.html\">Lihat semua kegiatan &amp; arsip jemaat.</a></p></div>";
+      }
     }
 
     var latestNewsEl = document.getElementById("home-latest-news");
@@ -1072,6 +1192,8 @@
   }
 
   function renderServantCardHtml(person, themeBlue) {
+    var isPastor = person.group === "Pendeta";
+    var cardClass = isPastor ? "servant-card servant-card-featured" : "servant-card servant-card-compact";
     var photoClass = themeBlue ? "servant-photo theme-blue" : "servant-photo";
     var badgeClass = themeBlue ? "badge badge-blue" : "badge badge-category";
     var photoSrc = getPersonPhotoSrc(person);
@@ -1085,7 +1207,7 @@
           : "") +
       "</div>";
     return (
-      "<article class=\"servant-card\">" +
+      "<article class=\"" + cardClass + "\">" +
       photoHtml +
       "<div class=\"servant-body\">" +
       "<div class=\"badge-row\"><span class=\"" + badgeClass + "\">" + escapeHtml(person.group) + "</span></div>" +
@@ -1132,7 +1254,7 @@
         .concat(s.pelayanKhusus.diaken.slice(0, 1))
         .concat(s.pelayanKhusus.kategorial.slice(0, 1));
       previewEl.innerHTML =
-        "<div class=\"servant-grid\">" +
+        "<div class=\"servant-grid about-servant-preview-grid\">" +
         highlights.map(function (p) {
           return renderServantCardHtml(p, p.group === "Diaken (Syamas)");
         }).join("") +

@@ -542,6 +542,62 @@ window.MARTIN_LUTHER_DATA = {
       src: "assets/videos/event-paskah-2025.mp4",
       poster: "assets/images/event-paskah-2025.jpg",
       caption: "Persembahan pujian paduan suara pada ibadah Paskah."
+    },
+    {
+      id: "gal-gereja-lama",
+      type: "photo",
+      category: "Gereja",
+      title: "Gedung Gereja Lama",
+      src: "assets/images/gereja%20lama.png",
+      alt: "Gedung gereja lama GMIM Martin Luther Warembungan",
+      caption: "Dokumentasi gedung gereja lama."
+    },
+    {
+      id: "gal-peneguhan-pelsus",
+      type: "photo",
+      category: "Pelayanan",
+      title: "Dokumentasi Peneguhan Pelsus",
+      src: "assets/images/Dokumentasi%20Peneguhan%20Pelsus.png",
+      alt: "Dokumentasi peneguhan pelayan khusus",
+      caption: "Dokumentasi peneguhan pelayan khusus (Pelsus)."
+    },
+    {
+      id: "gal-natal-lansia",
+      type: "photo",
+      category: "Perayaan",
+      title: "Ibadah Natal Lansia",
+      src: "assets/images/Ibadah%20meyambut%20Natal%20Lansia.png",
+      alt: "Ibadah menyambut Natal bersama lansia",
+      caption: "Ibadah menyambut Natal bersama jemaat lansia."
+    },
+    {
+      id: "gal-lomba-mazmur-wki-2026",
+      type: "photo",
+      category: "Kegiatan",
+      title: "Lomba Baca Mazmur HUT WKI ke-89",
+      date: "2026-11-14",
+      src: "assets/images/Lomba%20baca%20Mazmur%20dalam%20rangka%20HUT%20WKI%20Sinode%20GMIM%20ke%2089%20thn.%20Kaweruan%2C%2014%20Nov%202026%20Terima%20kasih%20kepada%20Ibu%20Novi%20dan%20Ibu%20Gaby%20yang%20sudah%20%20mewakili%20GMIM%20Martin%20Luther%20Warembungan%20dalam%20kegiatan%20ini%20Tuhan%20berkat.png",
+      alt: "Ibu Novi dan Ibu Gaby mewakili GMIM Martin Luther Warembungan dalam kegiatan lomba baca Mazmur",
+      caption: "Ibu Novi dan Ibu Gaby mewakili jemaat dalam lomba baca Mazmur di Kaweruan, 14 November 2026."
+    },
+    {
+      id: "gal-pembubaran-panitia-h2rg-2025",
+      type: "photo",
+      category: "Kegiatan",
+      title: "Pembubaran Panitia H2RG 2025",
+      src: "assets/images/Pembubaran%20panitia%20H2RG%20th%202025.png",
+      alt: "Dokumentasi pembubaran panitia H2RG tahun 2025",
+      caption: "Dokumentasi pembubaran panitia H2RG tahun 2025."
+    },
+    {
+      id: "gal-lomba-vokalia-wki",
+      type: "video",
+      category: "Kegiatan",
+      title: "Penampilan Ibu Wanda Joice — Lomba Bintang Vokalia WKI",
+      date: "2026-11-14",
+      src: "assets/videos/Perform%20Ibu%20Wanda%20Joice%20pada%20lomba%20bintang%20vokalia%20WKI%20pada%20HUT%20WKI%20se%20Sinode%20GMIM.mp4",
+      poster: "assets/images/Lomba%20baca%20Mazmur%20dalam%20rangka%20HUT%20WKI%20Sinode%20GMIM%20ke%2089%20thn.%20Kaweruan%2C%2014%20Nov%202026%20Terima%20kasih%20kepada%20Ibu%20Novi%20dan%20Ibu%20Gaby%20yang%20sudah%20%20mewakili%20GMIM%20Martin%20Luther%20Warembungan%20dalam%20kegiatan%20ini%20Tuhan%20berkat.png",
+      caption: "Penampilan Ibu Wanda Joice pada lomba bintang vokalia WKI dalam rangka HUT WKI se-Sinode GMIM."
     }
   ],
 
