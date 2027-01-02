@@ -234,6 +234,83 @@
     });
   }
 
+  /* Shared media availability helpers (media nyata selalu di depan) */
+  function probeImageExists(src, done) {
+    if (!src) {
+      done(false);
+      return;
+    }
+    var image = new Image();
+    image.onload = function () { done(true); };
+    image.onerror = function () { done(false); };
+    image.src = src;
+  }
+
+  function probeVideoExists(src, done) {
+    if (!src) {
+      done(false);
+      return;
+    }
+    var video = document.createElement("video");
+    var settled = false;
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      done(ok);
+    }
+    video.preload = "metadata";
+    video.onloadedmetadata = function () { finish(true); };
+    video.onerror = function () { finish(false); };
+    video.src = src;
+    video.load();
+  }
+
+  function findAvailableEventMedia(ev, done) {
+    var imageCandidates = [];
+    function addImage(src, alt) {
+      if (src && !imageCandidates.some(function (item) { return item.src === src; })) {
+        imageCandidates.push({ src: src, alt: alt || ev.title });
+      }
+    }
+    addImage(ev.coverImage, ev.coverAlt);
+    (ev.photos || []).forEach(function (photo) { addImage(photo.src, photo.alt); });
+    (ev.videos || []).forEach(function (video) { addImage(video.poster, video.title); });
+
+    function tryImage(index) {
+      if (index >= imageCandidates.length) {
+        tryVideo(0);
+        return;
+      }
+      var candidate = imageCandidates[index];
+      probeImageExists(candidate.src, function (ok) {
+        if (ok) {
+          var hasVideo = (ev.videos || []).length > 0;
+          done({ type: "image", src: candidate.src, alt: candidate.alt, hasVideo: hasVideo });
+        } else {
+          tryImage(index + 1);
+        }
+      });
+    }
+
+    function tryVideo(index) {
+      var videos = ev.videos || [];
+      if (index >= videos.length) {
+        done(null);
+        return;
+      }
+      var item = videos[index];
+      probeVideoExists(item.src, function (ok) {
+        if (ok) {
+          done({ type: "video", src: item.src, poster: item.poster || "", alt: item.title || ev.title, hasVideo: true });
+        } else {
+          tryVideo(index + 1);
+        }
+      });
+    }
+
+    tryImage(0);
+  }
+
   /* 1. Home Page */
   function renderHome() {
     if (!data) return;
@@ -250,65 +327,6 @@
 
     var latestEventsEl = document.getElementById("home-latest-events");
     if (latestEventsEl) {
-      function findAvailableEventMedia(ev, done) {
-        var imageCandidates = [];
-        function addImage(src, alt) {
-          if (src && !imageCandidates.some(function (item) { return item.src === src; })) {
-            imageCandidates.push({ src: src, alt: alt || ev.title });
-          }
-        }
-        addImage(ev.coverImage, ev.coverAlt);
-        (ev.photos || []).forEach(function (photo) { addImage(photo.src, photo.alt); });
-        (ev.videos || []).forEach(function (video) { addImage(video.poster, video.title); });
-
-        function tryImage(index) {
-          if (index >= imageCandidates.length) {
-            tryVideo(0);
-            return;
-          }
-          var candidate = imageCandidates[index];
-          var image = new Image();
-          image.onload = function () {
-            done({ type: "image", src: candidate.src, alt: candidate.alt });
-          };
-          image.onerror = function () { tryImage(index + 1); };
-          image.src = candidate.src;
-        }
-
-        function tryVideo(index) {
-          var videos = ev.videos || [];
-          if (index >= videos.length) {
-            done(null);
-            return;
-          }
-          var item = videos[index];
-          if (!item.src) {
-            tryVideo(index + 1);
-            return;
-          }
-          var video = document.createElement("video");
-          var settled = false;
-          function finish(media) {
-            if (settled) return;
-            settled = true;
-            done(media);
-          }
-          video.preload = "metadata";
-          video.onloadedmetadata = function () {
-            finish({ type: "video", src: item.src, poster: item.poster || "", alt: item.title || ev.title });
-          };
-          video.onerror = function () {
-            if (settled) return;
-            settled = true;
-            tryVideo(index + 1);
-          };
-          video.src = item.src;
-          video.load();
-        }
-
-        tryImage(0);
-      }
-
       function renderLatestEvents(entries) {
         var orderedEntries = entries.sort(function (a, b) {
           return Number(Boolean(b.media)) - Number(Boolean(a.media)) || a.index - b.index;
@@ -329,12 +347,16 @@
           var mediaMarkup = entry.media.type === "video"
             ? "<figure class=\"card-media\"><video controls preload=\"metadata\" poster=\"" + escapeHtml(entry.media.poster) + "\" aria-label=\"" + escapeHtml(entry.media.alt) + "\"><source src=\"" + escapeHtml(entry.media.src) + "\" type=\"video/mp4\">Browser Anda tidak mendukung pemutaran video.</video></figure>"
             : "<figure class=\"card-media\"><img src=\"" + escapeHtml(entry.media.src) + "\" alt=\"" + escapeHtml(entry.media.alt) + "\"></figure>";
+          var mediaTypeBadge = entry.media.hasVideo
+            ? "<span class=\"badge badge-blue\">Foto &amp; Video</span>"
+            : "<span class=\"badge badge-category\">Foto</span>";
           return (
             "<article class=\"card home-event-card\">" +
             mediaMarkup +
             "<div class=\"badge-row\">" +
             eventStatusBadge(ev) +
             "<span class=\"badge badge-category\">" + escapeHtml(ev.category) + "</span>" +
+            mediaTypeBadge +
             "</div>" +
             "<h3><a href=\"" + detailHref + "\">" + escapeHtml(ev.title) + "</a></h3>" +
             "<p class=\"card-meta\"><strong>Tanggal:</strong> <time datetime=\"" + escapeHtml(ev.date) + "\">" + escapeHtml(ev.dateLabel) + "</time><br>" +
@@ -454,7 +476,9 @@
       });
     }
 
-    function renderEventCard(ev) {
+    function renderEventCard(entry) {
+      var ev = entry.event || entry;
+      var media = entry.media || null;
       var detailHref = "events/event-detail.html?id=" + encodeURIComponent(ev.id);
       var waMessage =
         ev.title + " - GMIM Martin Luther Warembungan\n" +
@@ -463,16 +487,20 @@
         "Detail: " + window.location.href.replace(/events\.html.*$/i, "") + detailHref;
       var badgeClass = ev.status === "upcoming" ? "badge-upcoming" : "badge-past";
       var statusLabel = ev.status === "upcoming" ? "Upcoming" : "Past Event";
+      var mediaBadge = media && media.hasVideo ? "<span class=\"badge badge-blue\">Foto &amp; Video</span>" : "";
+      var thumbSrc = media && media.type === "image" ? media.src : ev.coverImage;
+      var thumbAlt = media && media.alt ? media.alt : ev.coverAlt;
 
       return (
         "<article class=\"card\">" +
         "<figure class=\"card-media\">" +
-        "<img src=\"" + escapeHtml(ev.coverImage) + "\" alt=\"" + escapeHtml(ev.coverAlt) + "\">" +
+        "<img src=\"" + escapeHtml(thumbSrc) + "\" alt=\"" + escapeHtml(thumbAlt) + "\">" +
         "</figure>" +
         "<div class=\"badge-row\">" +
         "<span class=\"badge " + badgeClass + "\">" + escapeHtml(statusLabel) + "</span>" +
         "<span class=\"badge badge-category\">" + escapeHtml(ev.category) + "</span>" +
         "<span class=\"badge badge-blue\">" + escapeHtml(String(ev.year)) + "</span>" +
+        mediaBadge +
         "</div>" +
         "<h4><a href=\"" + detailHref + "\">" + escapeHtml(ev.title) + "</a></h4>" +
         "<p class=\"card-meta\">" +
@@ -490,38 +518,68 @@
       );
     }
 
-    function update() {
-      var statusVal = statusSelect ? statusSelect.value : "all";
-      var catVal = categorySelect ? categorySelect.value : "all";
-      var yearVal = yearSelect ? yearSelect.value : "all";
+    var eventMediaCache = null;
 
-      var filtered = data.events.filter(function (ev) {
-        if (statusVal !== "all" && ev.status !== statusVal) return false;
-        if (catVal !== "all" && ev.category !== catVal) return false;
-        if (yearVal !== "all" && String(ev.year) !== yearVal) return false;
-        return true;
+    function withEventMedia(callback) {
+      if (eventMediaCache) {
+        callback(eventMediaCache);
+        return;
+      }
+      if (!data.events.length) {
+        eventMediaCache = [];
+        callback(eventMediaCache);
+        return;
+      }
+      var results = new Array(data.events.length);
+      var pending = data.events.length;
+      data.events.forEach(function (ev, index) {
+        findAvailableEventMedia(ev, function (media) {
+          results[index] = { event: ev, media: media, index: index };
+          pending -= 1;
+          if (pending === 0) {
+            eventMediaCache = results;
+            callback(results);
+          }
+        });
       });
+    }
 
-      var upcoming = filtered.filter(function (ev) { return ev.status === "upcoming"; });
-      var past = filtered.filter(function (ev) { return ev.status === "past"; });
+    function update() {
+      withEventMedia(function (entries) {
+        var statusVal = statusSelect ? statusSelect.value : "all";
+        var catVal = categorySelect ? categorySelect.value : "all";
+        var yearVal = yearSelect ? yearSelect.value : "all";
 
-      if (countEl) {
-        countEl.textContent = "Menampilkan " + filtered.length + " kegiatan (" + upcoming.length + " mendatang, " + past.length + " arsip).";
-      }
+        var filtered = entries.filter(function (entry) {
+          var ev = entry.event;
+          if (statusVal !== "all" && ev.status !== statusVal) return false;
+          if (catVal !== "all" && ev.category !== catVal) return false;
+          if (yearVal !== "all" && String(ev.year) !== yearVal) return false;
+          return true;
+        });
 
-      var html = "";
-      if (!filtered.length) {
-        html = "<div class=\"info-panel\"><p>Tidak ada kegiatan yang sesuai dengan filter.</p></div>";
-      } else {
-        if (upcoming.length) {
-          html += "<section id=\"upcoming-events\" class=\"events-group\"><h3 class=\"events-group-title\">Upcoming Events (Kegiatan Mendatang)</h3><div class=\"card-grid\">" + upcoming.map(renderEventCard).join("") + "</div></section>";
+        /* Urutkan: kegiatan dengan dokumentasi nyata (foto/video) selalu di awal */
+        var withMedia = filtered.filter(function (entry) { return Boolean(entry.media); });
+        var withoutMedia = filtered.filter(function (entry) { return !entry.media; });
+
+        if (countEl) {
+          countEl.textContent = "Menampilkan " + filtered.length + " kegiatan (" + withMedia.length + " dengan dokumentasi foto/video, " + withoutMedia.length + " belum ada dokumentasi).";
         }
-        if (past.length) {
-          html += "<section id=\"past-events\" class=\"events-group\"><h3 class=\"events-group-title\">Past Events (Arsip Kegiatan)</h3><div class=\"card-grid\">" + past.map(renderEventCard).join("") + "</div></section>";
+
+        var html = "";
+        if (!filtered.length) {
+          html = "<div class=\"info-panel\"><p>Tidak ada kegiatan yang sesuai dengan filter.</p></div>";
+        } else {
+          if (withMedia.length) {
+            html += "<section id=\"documented-events\" class=\"events-group\"><h3 class=\"events-group-title\">Kegiatan &amp; Ibadah dengan Dokumentasi Foto / Video</h3><div class=\"card-grid\">" + withMedia.map(renderEventCard).join("") + "</div></section>";
+          }
+          if (withoutMedia.length) {
+            html += "<section id=\"other-events\" class=\"events-group\"><h3 class=\"events-group-title\">Kegiatan Mendatang &amp; Arsip Lainnya</h3><div class=\"card-grid\">" + withoutMedia.map(renderEventCard).join("") + "</div></section>";
+          }
         }
-      }
-      container.innerHTML = html;
-      applyImagePlaceholders(container);
+        container.innerHTML = html;
+        applyImagePlaceholders(container);
+      });
     }
 
     if (statusSelect) statusSelect.addEventListener("change", update);
@@ -922,72 +980,128 @@
 
     var categorySelect = document.getElementById("filter-gallery-category");
     var typeSelect = document.getElementById("filter-gallery-type");
+    var galleryStatusCache = null;
+
+    function withGalleryStatus(callback) {
+      if (galleryStatusCache) {
+        callback(galleryStatusCache);
+        return;
+      }
+      if (!data.gallery.length) {
+        galleryStatusCache = [];
+        callback(galleryStatusCache);
+        return;
+      }
+      var results = new Array(data.gallery.length);
+      var pending = data.gallery.length;
+      data.gallery.forEach(function (item, index) {
+        function finish(exists) {
+          results[index] = { item: item, exists: exists, index: index };
+          pending -= 1;
+          if (pending === 0) {
+            galleryStatusCache = results;
+            callback(results);
+          }
+        }
+        if (item.type === "video") {
+          probeVideoExists(item.src, finish);
+        } else {
+          probeImageExists(item.src, finish);
+        }
+      });
+    }
 
     function update() {
-      var catVal = categorySelect ? categorySelect.value : "all";
-      var typeVal = typeSelect ? typeSelect.value : "all";
+      withGalleryStatus(function (entries) {
+        var catVal = categorySelect ? categorySelect.value : "all";
+        var typeVal = typeSelect ? typeSelect.value : "all";
 
-      var photos = data.gallery.filter(function (g) {
-        if (g.type !== "photo") return false;
-        if (typeVal === "video") return false;
-        if (catVal !== "all" && g.category !== catVal) return false;
-        return true;
+        var photos = entries.filter(function (entry) {
+          var g = entry.item;
+          if (g.type !== "photo") return false;
+          if (typeVal === "video") return false;
+          if (catVal !== "all" && g.category !== catVal) return false;
+          return true;
+        }).sort(function (a, b) {
+          return Number(b.exists) - Number(a.exists) || a.index - b.index;
+        }).map(function (entry) { return entry.item; });
+
+        var videos = entries.filter(function (entry) {
+          var g = entry.item;
+          if (g.type !== "video") return false;
+          if (typeVal === "photo") return false;
+          if (catVal !== "all" && g.category !== catVal) return false;
+          return true;
+        }).sort(function (a, b) {
+          return Number(b.exists) - Number(a.exists) || a.index - b.index;
+        }).map(function (entry) { return entry.item; });
+
+        if (photosEl) {
+          photosEl.innerHTML = photos.length
+            ? "<div class=\"gallery-grid\">" + photos.map(function (ph) {
+                return (
+                  "<figure class=\"gallery-item\">" +
+                  "<img src=\"" + escapeHtml(ph.src) + "\" alt=\"" + escapeHtml(ph.alt) + "\">" +
+                  "<figcaption>" +
+                  "<span class=\"badge badge-category\">" + escapeHtml(ph.category) + "</span>" +
+                  "<strong>" + escapeHtml(ph.title) + "</strong>" +
+                  "<span>" + escapeHtml(ph.caption) + "</span>" +
+                  "<button type=\"button\" class=\"btn btn-outline-blue btn-sm js-open-photo\" data-src=\"" + escapeHtml(ph.src) + "\" data-alt=\"" + escapeHtml(ph.alt) + "\" data-caption=\"" + escapeHtml(ph.title + " — " + ph.caption) + "\">Tampilkan Fullscreen</button>" +
+                  "</figcaption></figure>"
+                );
+              }).join("") + "</div>"
+            : "<div class=\"media-empty-card\"><p>Tidak ada foto pada filter ini.</p></div>";
+          bindPhotoButtons(photosEl);
+          applyImagePlaceholders(photosEl);
+        }
+
+        if (videosEl) {
+          videosEl.innerHTML = videos.length
+            ? "<div class=\"video-grid\">" + videos.map(function (vid) {
+                return (
+                  "<article class=\"video-card\">" +
+                  "<div class=\"badge-row\"><span class=\"badge badge-blue\">" + escapeHtml(vid.category) + "</span></div>" +
+                  "<h4>" + escapeHtml(vid.title) + "</h4>" +
+                  "<p class=\"card-meta\"><time datetime=\"" + escapeHtml(vid.date || "") + "\">" + escapeHtml(vid.date || "Dokumentasi Video") + "</time></p>" +
+                  "<video controls preload=\"metadata\" poster=\"" + escapeHtml(vid.poster) + "\">" +
+                  "<source src=\"" + escapeHtml(vid.src) + "\" type=\"video/mp4\">" +
+                  "Browser Anda tidak mendukung pemutaran video HTML5." +
+                  "</video>" +
+                  "<p>" + escapeHtml(vid.caption) + "</p>" +
+                  "</article>"
+                );
+              }).join("") + "</div>"
+            : "<div class=\"media-empty-card\"><p>Tidak ada video pada filter ini.</p></div>";
+        }
       });
-
-      var videos = data.gallery.filter(function (g) {
-        if (g.type !== "video") return false;
-        if (typeVal === "photo") return false;
-        if (catVal !== "all" && g.category !== catVal) return false;
-        return true;
-      });
-
-      if (photosEl) {
-        photosEl.innerHTML = photos.length
-          ? "<div class=\"gallery-grid\">" + photos.map(function (ph) {
-              return (
-                "<figure class=\"gallery-item\">" +
-                "<img src=\"" + escapeHtml(ph.src) + "\" alt=\"" + escapeHtml(ph.alt) + "\">" +
-                "<figcaption>" +
-                "<span class=\"badge badge-category\">" + escapeHtml(ph.category) + "</span>" +
-                "<strong>" + escapeHtml(ph.title) + "</strong>" +
-                "<span>" + escapeHtml(ph.caption) + "</span>" +
-                "<button type=\"button\" class=\"btn btn-outline-blue btn-sm js-open-photo\" data-src=\"" + escapeHtml(ph.src) + "\" data-alt=\"" + escapeHtml(ph.alt) + "\" data-caption=\"" + escapeHtml(ph.title + " — " + ph.caption) + "\">Tampilkan Fullscreen</button>" +
-                "</figcaption></figure>"
-              );
-            }).join("") + "</div>"
-          : "<div class=\"media-empty-card\"><p>Tidak ada foto pada filter ini.</p></div>";
-        bindPhotoButtons(photosEl);
-        applyImagePlaceholders(photosEl);
-      }
-
-      if (videosEl) {
-        videosEl.innerHTML = videos.length
-          ? "<div class=\"video-grid\">" + videos.map(function (vid) {
-              return (
-                "<article class=\"video-card\">" +
-                "<div class=\"badge-row\"><span class=\"badge badge-blue\">" + escapeHtml(vid.category) + "</span></div>" +
-                "<h4>" + escapeHtml(vid.title) + "</h4>" +
-                "<p class=\"card-meta\"><time datetime=\"" + escapeHtml(vid.date) + "\">" + escapeHtml(vid.date) + "</time></p>" +
-                "<video controls preload=\"metadata\" poster=\"" + escapeHtml(vid.poster) + "\">" +
-                "<source src=\"" + escapeHtml(vid.src) + "\" type=\"video/mp4\">" +
-                "Browser Anda tidak mendukung pemutaran video HTML5." +
-                "</video>" +
-                "<p>" + escapeHtml(vid.caption) + "</p>" +
-                "</article>"
-              );
-            }).join("") + "</div>"
-          : "<div class=\"media-empty-card\"><p>Tidak ada video pada filter ini.</p></div>";
-      }
     }
 
     if (albumsEl) {
-      albumsEl.innerHTML = data.events.map(function (ev) {
-        return (
-          "<li><a href=\"gallery.html?event=" + encodeURIComponent(ev.id) + "\">" +
-          escapeHtml(ev.title) + "</a><br><small>" + ev.photos.length + " foto &bull; " + ev.videos.length + " video &bull; " +
-          escapeHtml(ev.category) + " (" + escapeHtml(String(ev.year)) + ")</small></li>"
-        );
-      }).join("");
+      var albumEntries = new Array(data.events.length);
+      var pendingAlbums = data.events.length;
+      if (!pendingAlbums) {
+        albumsEl.innerHTML = "";
+      } else {
+        data.events.forEach(function (ev, index) {
+          findAvailableEventMedia(ev, function (media) {
+            albumEntries[index] = { event: ev, hasMedia: Boolean(media), index: index };
+            pendingAlbums -= 1;
+            if (pendingAlbums === 0) {
+              albumEntries.sort(function (a, b) {
+                return Number(b.hasMedia) - Number(a.hasMedia) || a.index - b.index;
+              });
+              albumsEl.innerHTML = albumEntries.map(function (entry) {
+                var ev = entry.event;
+                return (
+                  "<li><a href=\"gallery.html?event=" + encodeURIComponent(ev.id) + "\">" +
+                  escapeHtml(ev.title) + "</a><br><small>" + ev.photos.length + " foto &bull; " + ev.videos.length + " video &bull; " +
+                  escapeHtml(ev.category) + " (" + escapeHtml(String(ev.year)) + ")</small></li>"
+                );
+              }).join("");
+            }
+          });
+        });
+      }
     }
 
     if (categorySelect) categorySelect.addEventListener("change", update);
@@ -1035,7 +1149,7 @@
       });
       themeListEl.innerHTML = "<div class=\"card-grid-2\">" + filtered.map(function (v) {
         return (
-          "<article class=\"card\">" +
+          "<article class=\"card bible-verse-card\">" +
           "<div class=\"badge-row\"><span class=\"badge badge-blue\">" + escapeHtml(v.theme) + "</span></div>" +
           "<h4>" + escapeHtml(v.reference) + "</h4>" +
           "<p>&ldquo;" + escapeHtml(v.text) + "&rdquo;</p>" +
@@ -1372,9 +1486,92 @@
     renderFilter("all");
   }
 
+  function setupHeaderScroll() {
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    function update() {
+      header.classList.toggle("is-scrolled", window.scrollY > 18);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  function setupScrollReveal() {
+    var nodes = document.querySelectorAll(".reveal");
+    if (!nodes.length) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      nodes.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+    nodes.forEach(function (el) { observer.observe(el); });
+  }
+
+  function setupCookieBanner() {
+    var banner = document.getElementById("cookie-banner");
+    if (!banner) return;
+    var key = "gmim_ml_cookie_pref_v1";
+    try {
+      if (window.localStorage.getItem(key)) return;
+    } catch (e) {
+      return;
+    }
+    var shown = false;
+    function maybeShow() {
+      if (shown) return;
+      if (window.scrollY > 380) {
+        shown = true;
+        banner.hidden = false;
+        window.removeEventListener("scroll", maybeShow);
+      }
+    }
+    window.addEventListener("scroll", maybeShow, { passive: true });
+    var acceptBtn = document.getElementById("cookie-accept-btn");
+    var saveBtn = document.getElementById("cookie-save-btn");
+    var displayPref = document.getElementById("cookie-pref-display");
+
+    function closeWith(value) {
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        /* ignore storage restrictions */
+      }
+      banner.hidden = true;
+    }
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener("click", function () {
+        closeWith({ essential: true, display: true, savedAt: Date.now() });
+      });
+    }
+    if (saveBtn) {
+      saveBtn.addEventListener("click", function () {
+        closeWith({
+          essential: true,
+          display: displayPref ? Boolean(displayPref.checked) : true,
+          savedAt: Date.now()
+        });
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     setupBrandLogoFallback();
     setupMobileNav();
+    setupHeaderScroll();
+    setupScrollReveal();
+    setupCookieBanner();
     setupPhotoDialog();
     setupProfileModalBackdrop();
     renderHome();

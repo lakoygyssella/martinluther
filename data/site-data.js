@@ -110,6 +110,114 @@ window.MARTIN_LUTHER_DATA = {
       videos: []
     },
     {
+      id: "hut-wki-sinode-gmim-2026",
+      title: "HUT WKI Sinode GMIM ke-89: Lomba Baca Mazmur & Bintang Vokalia",
+      status: "past",
+      category: "Kegiatan",
+      year: 2026,
+      date: "2026-11-14",
+      dateLabel: "Sabtu, 14 November 2026",
+      time: "Sesuai jadwal lomba",
+      location: "Kaweruan & Area Sinode GMIM",
+      summary: "Dokumentasi foto dan video perwakilan WKI GMIM Martin Luther Warembungan (Ibu Novi, Ibu Gaby, dan Ibu Wanda Joice) pada HUT WKI ke-89.",
+      description: [
+        "Perwakilan Wanita Kaum Ibu (WKI) GMIM Martin Luther Warembungan turut ambil bagian dalam rangkaian HUT WKI Sinode GMIM ke-89 di Kaweruan pada 14 November 2026.",
+        "Dokumentasi ini memuat foto Ibu Novi dan Ibu Gaby pada Lomba Baca Mazmur serta rekaman video penampilan Ibu Wanda Joice pada Lomba Bintang Vokalia WKI."
+      ],
+      coverImage: "assets/images/Lomba%20baca%20Mazmur%20dalam%20rangka%20HUT%20WKI%20Sinode%20GMIM%20ke%2089%20thn.%20Kaweruan%2C%2014%20Nov%202026%20Terima%20kasih%20kepada%20Ibu%20Novi%20dan%20Ibu%20Gaby%20yang%20sudah%20%20mewakili%20GMIM%20Martin%20Luther%20Warembungan%20dalam%20kegiatan%20ini%20Tuhan%20berkat.png",
+      coverAlt: "Ibu Novi dan Ibu Gaby mewakili GMIM Martin Luther Warembungan dalam Lomba Baca Mazmur HUT WKI ke-89",
+      photos: [
+        {
+          src: "assets/images/Lomba%20baca%20Mazmur%20dalam%20rangka%20HUT%20WKI%20Sinode%20GMIM%20ke%2089%20thn.%20Kaweruan%2C%2014%20Nov%202026%20Terima%20kasih%20kepada%20Ibu%20Novi%20dan%20Ibu%20Gaby%20yang%20sudah%20%20mewakili%20GMIM%20Martin%20Luther%20Warembungan%20dalam%20kegiatan%20ini%20Tuhan%20berkat.png",
+          alt: "Ibu Novi dan Ibu Gaby pada lomba baca Mazmur",
+          caption: "Ibu Novi dan Ibu Gaby mewakili jemaat dalam lomba baca Mazmur di Kaweruan, 14 November 2026."
+        }
+      ],
+      videos: [
+        {
+          src: "assets/videos/Perform%20Ibu%20Wanda%20Joice%20pada%20lomba%20bintang%20vokalia%20WKI%20pada%20HUT%20WKI%20se%20Sinode%20GMIM.mp4",
+          poster: "assets/images/Lomba%20baca%20Mazmur%20dalam%20rangka%20HUT%20WKI%20Sinode%20GMIM%20ke%2089%20thn.%20Kaweruan%2C%2014%20Nov%202026%20Terima%20kasih%20kepada%20Ibu%20Novi%20dan%20Ibu%20Gaby%20yang%20sudah%20%20mewakili%20GMIM%20Martin%20Luther%20Warembungan%20dalam%20kegiatan%20ini%20Tuhan%20berkat.png",
+          title: "Penampilan Ibu Wanda Joice — Lomba Bintang Vokalia WKI",
+          description: "Rekaman penampilan Ibu Wanda Joice pada lomba bintang vokalia WKI dalam rangka HUT WKI se-Sinode GMIM."
+        }
+      ]
+    },
+    {
+      id: "peneguhan-pelsus",
+      title: "Peneguhan Pelayan Khusus (Pelsus)",
+      status: "past",
+      category: "Ibadah",
+      year: 2026,
+      date: "2026-10-01",
+      dateLabel: "Dokumentasi Arsip",
+      time: "Ibadah Jemaat",
+      location: "Gedung Gereja GMIM Martin Luther Warembungan",
+      summary: "Dokumentasi ibadah dan prosesi peneguhan Pelayan Khusus (Pelsus) GMIM Martin Luther Warembungan.",
+      description: [
+        "Dokumentasi foto peneguhan Pelayan Khusus (Pelsus) yang melayani di jemaat GMIM Martin Luther Warembungan."
+      ],
+      coverImage: "assets/images/Dokumentasi%20Peneguhan%20Pelsus.png",
+      coverAlt: "Dokumentasi peneguhan pelayan khusus GMIM Martin Luther Warembungan",
+      photos: [
+        {
+          src: "assets/images/Dokumentasi%20Peneguhan%20Pelsus.png",
+          alt: "Dokumentasi peneguhan pelayan khusus",
+          caption: "Peneguhan pelayan khusus (Pelsus)."
+        }
+      ],
+      videos: []
+    },
+    {
+      id: "ibadah-natal-lansia",
+      title: "Ibadah Menyambut Natal Lansia",
+      status: "past",
+      category: "Ibadah",
+      year: 2025,
+      date: "2025-12-15",
+      dateLabel: "Dokumentasi Arsip",
+      time: "Ibadah Lansia",
+      location: "Gedung Gereja GMIM Martin Luther Warembungan",
+      summary: "Suasana sukacita dan kebersamaan dalam ibadah menyambut Natal bersama jemaat Lansia.",
+      description: [
+        "Ibadah menyambut Natal bersama jemaat lanjut usia (Lansia) GMIM Martin Luther Warembungan berlangsung penuh sukacita dan kehangatan."
+      ],
+      coverImage: "assets/images/Ibadah%20meyambut%20Natal%20Lansia.png",
+      coverAlt: "Ibadah menyambut Natal bersama jemaat lansia",
+      photos: [
+        {
+          src: "assets/images/Ibadah%20meyambut%20Natal%20Lansia.png",
+          alt: "Ibadah menyambut Natal bersama lansia",
+          caption: "Ibadah menyambut Natal bersama jemaat lansia."
+        }
+      ],
+      videos: []
+    },
+    {
+      id: "pembubaran-panitia-h2rg-2025",
+      title: "Pembubaran Panitia H2RG Tahun 2025",
+      status: "past",
+      category: "Kegiatan",
+      year: 2025,
+      date: "2025-12-28",
+      dateLabel: "Tahun 2025",
+      time: "Selesai Ibadah",
+      location: "Gedung Gereja GMIM Martin Luther Warembungan",
+      summary: "Dokumentasi kebersamaan pada acara pembubaran Panitia Hari-Hari Raya Gerejawi (H2RG) tahun 2025.",
+      description: [
+        "Acara ucapan syukur dan pembubaran Panitia H2RG tahun 2025 bersama majelis dan seluruh panitia."
+      ],
+      coverImage: "assets/images/Pembubaran%20panitia%20H2RG%20th%202025.png",
+      coverAlt: "Dokumentasi pembubaran panitia H2RG tahun 2025",
+      photos: [
+        {
+          src: "assets/images/Pembubaran%20panitia%20H2RG%20th%202025.png",
+          alt: "Dokumentasi pembubaran panitia H2RG tahun 2025",
+          caption: "Dokumentasi pembubaran panitia H2RG tahun 2025."
+        }
+      ],
+      videos: []
+    },
+    {
       id: "ibadah-syukur-hut-jemaat-2026",
       title: "Ibadah Syukur HUT Jemaat GMIM Martin Luther Warembungan",
       status: "upcoming",

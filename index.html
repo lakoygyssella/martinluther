@@ -6,143 +6,86 @@
   <title>Home - GMIM Martin Luther Warembungan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Ms+Madi&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/brittany-signature" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="page-home">
   <header class="site-header">
-    <div class="header-topbar">
-      <div class="container header-topbar-inner">
-        <span>Gereja Masehi Injili di Minahasa &bull; Wilayah Warembungan</span>
-        <div class="topbar-links">
-          <a href="worship.html">Jadwal Ibadah</a>
-          <a href="contact.html">Lokasi Gereja</a>
-        </div>
-      </div>
-    </div>
-    <div class="container header-main">
-      <a href="index.html" class="brand">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="GMIM Martin Luther Warembungan - Beranda">
         <span class="brand-mark"><img src="https://www.bing.com/th/id/OIP.P4fDxRG4y6IFktzvdencxQHaHa?w=193&amp;h=193&amp;c=8&amp;rs=1&amp;qlt=90&amp;o=6&amp;dpr=1.4&amp;pid=ImgAns&amp;rm=2" alt="Logo GMIM" class="brand-logo-img" data-logo="true"></span>
-        <span class="brand-text">
-          <span class="brand-title">GMIM MARTIN LUTHER WAREMBUNGAN</span>
-          <span class="brand-subtitle">Persekutuan &bull; Kesaksian &bull; Pelayanan</span>
-        </span>
+        <span class="brand-wordmark">Martin Luther</span>
       </a>
-      <div class="header-actions">
-        <a href="contact.html" class="header-cta">Kunjungi Kami</a>
-        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu &#9776;</button>
-      </div>
-    </div>
-    <nav id="main-nav" class="site-nav" aria-label="Navigasi Utama">
-      <div class="container">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka Menu">&#9776;</button>
+      <nav id="main-nav" class="site-nav" aria-label="Navigasi Utama">
         <ul class="nav-list">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="worship.html">Worship &amp; Services</a></li>
+          <li><a href="worship.html">Worship</a></li>
           <li><a href="ministries.html">Ministries</a></li>
-          <li><a href="events.html">Events &amp; Activities</a></li>
-          <li><a href="news.html">News &amp; Announcements</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="news.html">News</a></li>
           <li><a href="gallery.html">Gallery</a></li>
-
           <li><a href="contact.html">Contact</a></li>
         </ul>
-      </div>
-    </nav>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- Hero Section (Warm White #FAF9F6 — GMS Editorial Split) -->
-    <section id="hero" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="eyebrow">GMIM &bull; Wilayah Warembungan</span>
-          <h2>Selamat Datang di GMIM Martin Luther Warembungan</h2>
-          <p class="hero-lead">Rumah persekutuan, ibadah, pelayanan, dan arsip digital perjalanan iman jemaat GMIM Martin Luther Warembungan.</p>
-          <div class="btn-group">
-            <a href="worship.html" class="btn btn-primary">Lihat Jadwal Ibadah</a>
-            <a href="events.html" class="btn btn-secondary">Jelajahi Kegiatan</a>
-            <a href="contact.html" class="btn btn-outline">Lokasi Gereja</a>
+    <!-- Hero Section — Pure GMS Minimal Dark Atmosphere + GMIM Martin Luther Warembungan -->
+    <section id="hero" class="hero-gms" aria-label="Beranda GMIM Martin Luther Warembungan">
+      <img src="assets/images/gereja.jpg" alt="Gedung gereja GMIM Martin Luther Warembungan" class="hero-gms-bg">
+      <div class="hero-gms-overlay" aria-hidden="true"></div>
+      <div class="container hero-gms-inner">
+        <p class="hero-kicker-plain">GMIM Martin Luther Warembungan</p>
+        <h1 class="hero-display-line">
+          Serve the Lord, With
+          <span class="hero-script-word">Gladness</span>
+        </h1>
+        <p class="hero-verse-line">&ldquo;Beribadahlah kepada TUHAN dengan sukacita, datanglah ke hadapan-Nya dengan sorak-sorai!&rdquo; &mdash; Mazmur 100:2</p>
+      </div>
+    </section>
+
+    <!-- Vision & Identity Statement Band -->
+    <section id="vision" class="section bg-white">
+      <div class="container reveal">
+        <div class="vision-card">
+          <div>
+            <span class="eyebrow">Visi Gereja</span>
+            <p class="vision-quote">&ldquo;GMIM yang Kudus, Am, dan Rasuli.&rdquo;</p>
+            <p class="section-lead">GMIM Martin Luther Warembungan merupakan bagian dari Gereja Masehi Injili di Minahasa di bawah naungan <strong>Wilayah Warembungan</strong> bersama jemaat Sion, G-WALE, Petra Sea, dan El-Jireh Sea (sebelumnya 2019 tercatat di Wilayah Pineleng).</p>
+            <div class="btn-group">
+              <a href="about.html" class="btn btn-primary btn-sm">Profil &amp; Sejarah</a>
+              <a href="worship.html" class="btn btn-outline btn-sm">Jadwal Ibadah</a>
+            </div>
           </div>
-        </div>
-        <figure class="hero-media">
-          <img src="assets/images/gereja.jpg" alt="Gedung gereja GMIM Martin Luther Warembungan">
-          <figcaption>Jalan Parigi, Desa Warembungan Jaga XII, Kec. Pineleng, Minahasa</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Quick Access ke Menu Penting -->
-    <section id="quick-access" class="section bg-soft">
-      <div class="container">
-        <div class="section-header centered">
-          <span class="eyebrow">Akses Cepat</span>
-          <h2>Informasi Penting Jemaat</h2>
-          <p class="section-lead">Temukan informasi ibadah, arsip kegiatan, warta jemaat, dan konten rohani dengan mudah.</p>
-        </div>
-        <ul class="quick-access-grid">
-          <li><a href="worship.html"><span>Jadwal Ibadah Minggu, Kolom &amp; Kategorial</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-          <li><a href="events.html"><span>Kegiatan Mendatang &amp; Arsip Dokumentasi</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-          <li><a href="news.html"><span>Warta Jemaat Digital &amp; Pengumuman</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-          <li><a href="ministries.html"><span>Kategorial &amp; Kelompok Pelayanan</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-          <li><a href="pelayan.html"><span>Pelayan Khusus &amp; Perangkat Pelayanan</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-          <li><a href="gallery.html"><span>Galeri Foto &amp; Video Jemaat</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-          <li><a href="contact.html"><span>Peta &amp; Kontak Gereja</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Sambutan Pendeta -->
-    <section id="sambutan-pendeta" class="section bg-warm">
-      <div class="container split-grid">
-        <figure class="portrait-frame">
-          <img src="assets/images/foto%20pendeta.jpg" alt="Foto Pdt. Alan Stenly Adam, S.Th.">
-          <figcaption>Pdt. Alan Stenly Adam, S.Th. &mdash; Ketua BPMJ</figcaption>
-        </figure>
-        <div>
-          <span class="eyebrow">Sambutan Gembala</span>
-          <h2>Sambutan Pendeta</h2>
-          <p><strong>Syalom dan salam sejahtera dalam kasih Tuhan Yesus Kristus.</strong></p>
-          <p><em>&ldquo;Aku bersukacita, ketika dikatakan orang kepadaku: &lsquo;Mari kita pergi ke rumah TUHAN.&rsquo;&rdquo;</em></p>
-          <p><strong>Mazmur 122:1 (TB)</strong></p>
-          <div class="btn-group">
-            <a href="about.html#profil-pendeta" class="btn btn-outline">Lihat Profil Pendeta</a>
+          <div class="vision-stats">
+            <div class="vision-stat">
+              <strong>31 Okt 2010</strong>
+              <span>Perkiraan Berdiri</span>
+            </div>
+            <div class="vision-stat">
+              <strong>09.00 WITA</strong>
+              <span>Ibadah Minggu</span>
+            </div>
+            <div class="vision-stat">
+              <strong>Kolom 1 &amp; 2</strong>
+              <span>Ibadah Kamis</span>
+            </div>
+            <div class="vision-stat">
+              <strong>Warembungan</strong>
+              <span>Wilayah GMIM</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Profil Singkat Gereja -->
-    <section id="profil-singkat" class="section section-tight bg-soft">
-      <div class="container">
-        <div class="info-panel info-panel-accent">
-          <span class="eyebrow">Tentang Kami</span>
-          <h2>Profil Singkat Gereja</h2>
-          <p>GMIM Martin Luther Warembungan diperkirakan berdiri sekitar <strong>31 Oktober 2010</strong> dan merupakan bagian dari Gereja Masehi Injili di Minahasa (GMIM) di bawah naungan <strong>Wilayah Warembungan</strong> bersama jemaat Sion, G-WALE, Petra Sea, dan El-Jireh Sea (pada 2019 tercatat di Wilayah Pineleng).</p>
-          <div class="btn-group">
-            <a href="about.html" class="btn btn-primary btn-sm">Baca Profil &amp; Sejarah Lengkap</a>
-            <a href="ministries.html" class="btn btn-outline-blue btn-sm">Lihat Kategorial Pelayanan</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="gereja-lama" class="section section-tight bg-warm">
-      <div class="container split-grid-equal home-old-church">
-        <figure>
-          <img src="assets/images/gereja%20lama.png" alt="Dokumentasi gedung gereja lama GMIM Martin Luther Warembungan">
-          <figcaption>Gedung gereja lama, 10 Maret 2024.</figcaption>
-        </figure>
-        <div>
-          <span class="eyebrow">Jejak Sejarah</span>
-          <h2>Gedung Gereja Lama</h2>
-          <p>Foto arsip gedung lama menjadi bagian dari dokumentasi perjalanan jemaat GMIM Martin Luther Warembungan.</p>
-          <a href="gallery.html" class="btn btn-outline-blue btn-sm">Lihat Galeri Foto &amp; Video &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Ayat Alkitab Hari Ini (Deep Burgundy Statement Band) -->
-    <section id="ayat-hari-ini" class="verse-banner">
+    <!-- Ayat Alkitab Hari Ini (Deep Obsidian-Burgundy Band • Montserrat ExtraBold) -->
+    <section id="ayat-hari-ini" class="verse-banner reveal">
       <div class="container">
         <span class="eyebrow eyebrow-light">Ayat Alkitab Hari Ini</span>
         <div id="home-daily-verse">
@@ -154,15 +97,104 @@
       </div>
     </section>
 
-    <!-- Jadwal Ibadah Terdekat -->
-    <section id="jadwal-terdekat" class="section bg-warm">
+    <!-- Upcoming & Latest Events -->
+    <section id="kegiatan-terbaru" class="section bg-soft">
+      <div class="container reveal">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow">Events &amp; Activities</span>
+            <h2>Upcoming &amp; Latest <span class="title-accent-script">Events</span></h2>
+          </div>
+          <a href="events.html" class="btn btn-outline btn-sm">Semua Kegiatan &rarr;</a>
+        </div>
+        <div id="home-latest-events" class="home-events-groups">
+          <p><a href="events.html">Buka daftar kegiatan dan arsip dokumentasi GMIM Martin Luther Warembungan.</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Visitors (Numbered 01 / 02 / 03) -->
+    <section id="new-visitors" class="section bg-white">
       <div class="container">
+        <div class="section-header centered reveal">
+          <span class="eyebrow">New Visitors</span>
+          <h2>Langkah Pertama <span class="title-accent-script">Bersama</span></h2>
+          <p class="section-lead">Tiga langkah sederhana untuk mengenal ibadah, lokasi, dan persekutuan di GMIM Martin Luther Warembungan.</p>
+        </div>
+        <div class="steps-grid reveal">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Ikuti Ibadah Minggu</h3>
+            <p>Bergabung bersama jemaat setiap Minggu pukul 09.00 WITA di gedung gereja maupun ibadah kolom setiap Kamis pukul 19.30 WITA.</p>
+            <a href="worship.html" class="step-link">Lihat Jadwal &rarr;</a>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Temukan Lokasi Kami</h3>
+            <p>Jalan Parigi, Desa Warembungan Jaga XII, Kec. Pineleng, Kab. Minahasa, Sulawesi Utara. Tersedia peta &amp; petunjuk arah langsung.</p>
+            <a href="contact.html" class="step-link">Buka Peta &rarr;</a>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Terhubung &amp; Melayani</h3>
+            <p>Kenali kategorial BIPRA (PKB, WKI, Pemuda, Remaja, Anak, Lansia), pelayan khusus, serta hubungi sekretariat jemaat.</p>
+            <a href="ministries.html" class="step-link">Kenali Pelayanan &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership / Sambutan Pendeta -->
+    <section id="sambutan-pendeta" class="section bg-soft">
+      <div class="container split-grid reveal">
+        <figure class="portrait-frame">
+          <img src="assets/images/foto%20pendeta.jpg" alt="Foto Pdt. Alan Stenly Adam, S.Th.">
+          <figcaption>Pdt. Alan Stenly Adam, S.Th. &mdash; Ketua BPMJ</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Leadership</span>
+          <h2>Sambutan Pendeta</h2>
+          <p><strong>Syalom dan salam sejahtera dalam kasih Tuhan Yesus Kristus.</strong></p>
+          <p class="pastor-verse">&ldquo;Aku bersukacita, ketika dikatakan orang kepadaku: &lsquo;Mari kita pergi ke rumah TUHAN.&rsquo;&rdquo; &mdash; Mazmur 122:1 (TB)</p>
+          <p class="section-lead">Mari bersama bertumbuh dalam iman, saling menopang dalam persekutuan, dan melayani dengan penuh sukacita di tengah keluarga dan masyarakat.</p>
+          <div class="btn-group">
+            <a href="about.html#profil-pendeta" class="btn btn-primary btn-sm">Profil Pendeta</a>
+            <a href="pelayan.html" class="btn btn-outline btn-sm">Direktori Pelayan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heritage / Gedung Gereja Lama -->
+    <section id="gereja-lama" class="section section-tight bg-white">
+      <div class="container reveal">
+        <div class="split-grid-equal home-old-church">
+          <figure>
+            <img src="assets/images/gereja%20lama.png" alt="Dokumentasi gedung gereja lama GMIM Martin Luther Warembungan">
+            <figcaption>Gedung gereja lama, arsip 10 Maret 2024.</figcaption>
+          </figure>
+          <div>
+            <span class="eyebrow">Sejak 31 Oktober 2010</span>
+            <h2>Jejak Gedung Gereja Lama</h2>
+            <p class="section-lead">Foto arsip gedung lama menjadi saksi sejarah perjalanan iman dan pertumbuhan pelayanan jemaat GMIM Martin Luther Warembungan dari masa ke masa.</p>
+            <div class="btn-group">
+              <a href="about.html#sejarah" class="btn btn-primary btn-sm">Baca Sejarah</a>
+              <a href="gallery.html" class="btn btn-outline btn-sm">Lihat Galeri &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadwal Ibadah Terdekat -->
+    <section id="jadwal-terdekat" class="section bg-soft">
+      <div class="container reveal">
         <div class="section-header-row">
           <div class="section-header">
             <span class="eyebrow">Worship &amp; Services</span>
             <h2>Jadwal Ibadah Terdekat</h2>
           </div>
-          <a href="worship.html" class="btn btn-outline-blue btn-sm">Semua Jadwal &amp; Petugas &rarr;</a>
+          <a href="worship.html" class="btn btn-outline btn-sm">Semua Jadwal &rarr;</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -217,34 +249,69 @@
       </div>
     </section>
 
-    <!-- Kegiatan Terbaru -->
-    <section id="kegiatan-terbaru" class="section bg-soft">
-      <div class="container">
-        <div class="section-header-row">
-          <div class="section-header">
-            <span class="eyebrow">Events &amp; Activities</span>
-            <h2>Kegiatan Terbaru &amp; Arsip Jemaat</h2>
-          </div>
-          <a href="events.html" class="btn btn-primary btn-sm">Lihat Semua Kegiatan &rarr;</a>
-        </div>
-        <div id="home-latest-events" class="home-events-groups">
-          <p><a href="events.html">Buka daftar kegiatan dan arsip dokumentasi GMIM Martin Luther Warembungan.</a></p>
-        </div>
-      </div>
-    </section>
-
     <!-- Berita dan Pengumuman Terbaru -->
-    <section id="berita-terbaru" class="section bg-warm">
-      <div class="container">
+    <section id="berita-terbaru" class="section bg-white">
+      <div class="container reveal">
         <div class="section-header-row">
           <div class="section-header">
             <span class="eyebrow">News &amp; Announcements</span>
             <h2>Berita, Pengumuman &amp; Warta</h2>
           </div>
-          <a href="news.html" class="btn btn-outline-blue btn-sm">Semua Berita &amp; Warta &rarr;</a>
+          <a href="news.html" class="btn btn-outline btn-sm">Semua Berita &rarr;</a>
         </div>
         <div id="home-latest-news" class="card-grid">
           <p><a href="news.html">Lihat berita gereja, pengumuman jemaat, dan warta jemaat digital.</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Access Strip -->
+    <section id="quick-access" class="section section-tight bg-soft">
+      <div class="container reveal">
+        <div class="section-header-row">
+          <div class="section-header">
+            <span class="eyebrow">Akses Cepat</span>
+            <h2>Informasi Penting Jemaat</h2>
+          </div>
+        </div>
+        <ul class="quick-access-grid">
+          <li><a href="worship.html"><span class="quick-access-num">01</span><span>Jadwal Ibadah Minggu, Kolom &amp; Kategorial</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="events.html"><span class="quick-access-num">02</span><span>Kegiatan Mendatang &amp; Arsip Dokumentasi</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="news.html"><span class="quick-access-num">03</span><span>Warta Jemaat Digital &amp; Pengumuman</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="ministries.html"><span class="quick-access-num">04</span><span>Kategorial &amp; Kelompok Pelayanan</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="pelayan.html"><span class="quick-access-num">05</span><span>Pelayan Khusus &amp; Perangkat Pelayanan</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="gallery.html"><span class="quick-access-num">06</span><span>Galeri Foto &amp; Video Jemaat</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="bible.html"><span class="quick-access-num">07</span><span>Ayat Alkitab &amp; Konten Rohani</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+          <li><a href="contact.html"><span class="quick-access-num">08</span><span>Peta &amp; Kontak Sekretariat</span><span class="quick-access-arrow">Buka &rarr;</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Location Highlight Band -->
+    <section id="lokasi" class="section section-tight bg-white">
+      <div class="container reveal">
+        <div class="location-banner">
+          <div class="location-banner-info">
+            <span class="eyebrow">Locations</span>
+            <h2>Kunjungi Kami di <span class="title-accent-script">Warembungan</span></h2>
+            <address>
+              <strong>GMIM Martin Luther Warembungan</strong><br>
+              Jalan Parigi, Desa Warembungan Jaga XII, Kec. Pineleng, Kab. Minahasa, Sulawesi Utara<br>
+              Telepon / WhatsApp: <a href="tel:+6285399973335"><strong>+62 853-9997-3335</strong></a>
+            </address>
+            <div class="btn-group">
+              <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Jalan+Parigi,+Warembungan,+Pineleng,+Minahasa,+Sulawesi+Utara" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Petunjuk Arah</a>
+              <a href="contact.html" class="btn btn-outline btn-sm">Kontak Lengkap</a>
+            </div>
+          </div>
+          <iframe
+            class="location-banner-map"
+            title="Peta lokasi GMIM Martin Luther Warembungan"
+            src="https://www.google.com/maps?q=GMIM+Martin+Luther+Warembungan+Jalan+Parigi+Pineleng+Minahasa&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </section>
@@ -274,7 +341,7 @@
             <li><a href="events.html">Events</a></li>
             <li><a href="news.html">News</a></li>
             <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="index.html#ayat-hari-ini">Ayat Hari Ini</a></li>
+            <li><a href="bible.html">Bible &amp; Ayat</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </div>
@@ -286,6 +353,27 @@
       </div>
     </div>
   </footer>
+
+  <!-- Minimal Floating WhatsApp Button -->
+  <a href="https://wa.me/6285399973335" class="wa-fab" target="_blank" rel="noopener noreferrer" aria-label="Hubungi WhatsApp Sekretariat GMIM Martin Luther Warembungan" title="WhatsApp Sekretariat">
+    <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M16.02 3C8.86 3 3.04 8.77 3.04 15.88c0 2.27.6 4.49 1.74 6.44L3 29l6.87-1.78a13.06 13.06 0 0 0 6.15 1.56h.01c7.16 0 12.98-5.77 12.98-12.88C29.01 8.77 23.18 3 16.02 3zm7.58 18.23c-.32.89-1.87 1.72-2.58 1.82-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.81-3.87-1.66-6.39-5.54-6.58-5.8-.19-.26-1.57-2.07-1.57-3.95s.99-2.8 1.34-3.18c.35-.38.77-.48 1.02-.48h.74c.24 0 .56-.09.87.66.32.77 1.09 2.66 1.18 2.85.1.19.16.41.03.66-.13.26-.19.41-.38.64-.19.22-.4.5-.58.67-.19.19-.39.4-.17.78.22.38 1 1.64 2.15 2.66 1.48 1.31 2.72 1.72 3.1 1.91.38.19.61.16.83-.1.22-.26.96-1.11 1.22-1.49.26-.38.51-.32.86-.19.35.13 2.24 1.05 2.62 1.24.38.19.64.29.74.45.09.16.09.92-.23 1.81z"/>
+    </svg>
+  </a>
+
+  <!-- Compact Cookie / Privacy Notice (shown cleanly after scrolling past hero) -->
+  <aside id="cookie-banner" class="cookie-banner" aria-label="Preferensi Penyimpanan Browser" hidden>
+    <h3 class="cookie-banner-title">Preferensi Browser</h3>
+    <p>Website ini menggunakan penyimpanan lokal sederhana untuk menyimpan preferensi tampilan Anda.</p>
+    <div class="cookie-options">
+      <label><input type="checkbox" checked disabled> Esensial</label>
+      <label><input type="checkbox" id="cookie-pref-display" checked> Preferensi Tampilan</label>
+    </div>
+    <div class="cookie-actions">
+      <button type="button" id="cookie-save-btn" class="btn btn-outline btn-sm">Simpan</button>
+      <button type="button" id="cookie-accept-btn" class="btn btn-primary btn-sm">Terima Semua</button>
+    </div>
+  </aside>
 
   <script src="data/site-data.js"></script>
   <script src="js/main.js"></script>
